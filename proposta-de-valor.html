@@ -1,0 +1,132 @@
+<title>Proposta de Valor Obra a Obra</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: slide 16:9 copiando o Value Proposition Canvas (quadrado à esquerda, círculo à direita) dentro da moldura SENAI */
+:root{--bg:#eef0ec;--card:#ffffff;--ink:#1e2733;--muted:#56606d;--line:#1e2733;--lime:#dfe06a;--teal:#4a7270;--blue:#7aa3c2;--navy:#38455a;--hyp:#9a5b00;
+--f:"Inter",system-ui,sans-serif;--fd:"Space Grotesk","Inter",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a20;--card:#1f262e;--ink:#e8ecef;--muted:#a7b0ba;--line:#cfd6dc;--hyp:#f0b45a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a20;--card:#1f262e;--ink:#e8ecef;--muted:#a7b0ba;--line:#cfd6dc;--hyp:#f0b45a;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:16px}
+h1{font-family:var(--fd);font-size:1.4rem;margin:0;text-wrap:balance}
+.lead{color:var(--muted);margin:0;max-width:75ch;line-height:1.5}
+.scroll{overflow-x:auto}
+.slide{min-width:900px;aspect-ratio:16/9;background:var(--card);position:relative;border-radius:4px;box-shadow:0 2px 10px rgb(0 0 0/.08)}
+svg{display:block;width:100%;height:100%}
+.t{font-family:var(--fd);font-weight:700;font-size:13px;color:var(--ink);margin:0 0 3px}
+.q{font-size:8.5px;color:var(--muted);margin:0 0 4px;font-style:italic}
+ul{margin:0;padding-left:11px;font-size:9.6px;line-height:1.32;color:var(--ink)}
+li{margin-bottom:2px}
+.h{color:var(--hyp);font-weight:600;font-size:8px}
+.legend{font-size:.85rem;color:var(--muted)}
+.legend b{color:var(--hyp)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+
+<div class="wrap">
+<h1>Canvas da Proposta de Valor</h1>
+<p class="lead">Plataforma SaaS que transforma cada obra concluída em conhecimento para a próxima e guia construtoras pequenas e médias na evolução da maturidade de gestão. Lado direito: o cliente (dono ou engenheiro da construtora). Lado esquerdo: o que oferecemos.</p>
+<p class="legend">Itens com <b>[H]</b> são hipóteses a validar em entrevistas. O resto vem das fontes do Canvas do Problema (CBIC/COIC 2024, Falconi 2025, SEMIL).</p>
+
+<div class="scroll"><div class="slide">
+<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Canvas da proposta de valor">
+  <!-- moldura SENAI -->
+  <rect x="0" y="12" width="70" height="16" fill="var(--lime)"/><text x="64" y="24" text-anchor="end" font-size="9" font-weight="700" fill="#1e2733">Nossa</text>
+  <rect x="0" y="30" width="96" height="16" fill="var(--blue)"/><text x="90" y="42" text-anchor="end" font-size="9" font-weight="700" fill="#fff">história</text>
+  <rect x="0" y="48" width="124" height="16" fill="var(--teal)"/><text x="118" y="60" text-anchor="end" font-size="10" font-weight="800" fill="#fff">TRANSFORMA</text>
+  <rect x="0" y="512" width="845" height="28" fill="var(--teal)"/><rect x="40" y="522" width="490" height="18" fill="var(--lime)"/>
+  <rect x="849" y="512" width="111" height="28" fill="var(--navy)"/><text x="904" y="531" text-anchor="middle" font-size="14" font-weight="800" font-style="italic" fill="#fff">SENAI</text>
+
+  <text x="150" y="40" font-family="var(--fd)" font-size="24" font-weight="700" fill="var(--ink)">VALUE PROPOSITION CANVAS</text>
+
+  <!-- quadrado -->
+  <rect x="22" y="78" width="418" height="420" fill="none" stroke="var(--line)" stroke-width="2.5"/>
+  <line x1="24" y1="80" x2="188" y2="244" stroke="var(--line)"/>
+  <line x1="24" y1="496" x2="188" y2="334" stroke="var(--line)"/>
+  <rect x="176" y="252" width="110" height="76" fill="var(--card)" stroke="var(--line)" stroke-width="2.5"/>
+  <text x="231" y="285" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Solução</text>
+  <text x="231" y="302" text-anchor="middle" font-size="9" fill="var(--teal)" font-weight="700">plataforma de</text>
+  <text x="231" y="313" text-anchor="middle" font-size="9" fill="var(--teal)" font-weight="700">aprendizado e maturidade</text>
+
+  <!-- círculo -->
+  <circle cx="735" cy="292" r="208" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <line x1="770" y1="257" x2="872" y2="146" stroke="var(--line)"/>
+  <line x1="770" y1="327" x2="874" y2="438" stroke="var(--line)"/>
+  <circle cx="735" cy="292" r="50" fill="var(--card)" stroke="var(--line)" stroke-width="2.5"/>
+  <text x="735" y="288" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Cliente</text>
+  <text x="735" y="302" text-anchor="middle" font-size="8" fill="var(--teal)" font-weight="700">construtora PME</text>
+
+  <!-- setas -->
+  <line x1="288" y1="292" x2="480" y2="292" stroke="var(--line)"/><path d="M480 288 L490 292 L480 296Z" fill="var(--line)"/>
+  <line x1="685" y1="292" x2="500" y2="292" stroke="var(--line)"/><path d="M500 288 L490 292 L500 296Z" fill="var(--line)"/>
+
+  <!-- Produtos e serviços -->
+  <foreignObject x="30" y="150" width="140" height="290"><div xmlns="http://www.w3.org/1999/xhtml">
+    <p class="t">Produtos e Serviços</p>
+    <ul>
+      <li>Diagnóstico de maturidade em 5 níveis</li>
+      <li>Histórico de obras e custos realizados</li>
+      <li>Orçamento com base em obras parecidas</li>
+      <li>Acompanhamento de custo e prazo</li>
+      <li>Banco de lições aprendidas</li>
+      <li>Trilha de melhoria com capacitação curta</li>
+      <li>Importação de planilhas e IA</li>
+    </ul></div></foreignObject>
+
+  <!-- Criadores de ganho -->
+  <foreignObject x="196" y="84" width="238" height="166"><div xmlns="http://www.w3.org/1999/xhtml">
+    <p class="t">Criadores de ganho</p>
+    <ul>
+      <li>Cada obra deixa a próxima mais previsível <span class="h">[H]</span></li>
+      <li>Nível de maturidade visível e um próximo passo claro</li>
+      <li>Ganho rápido começando pelos custos, a prioridade de 74% [Falconi p.8]</li>
+      <li>Indicadores simples para mostrar a clientes e bancos <span class="h">[H]</span></li>
+      <li>Funciona com o que a empresa já usa, sem BIM ou ERP grande</li>
+    </ul></div></foreignObject>
+
+  <!-- Analgésicos -->
+  <foreignObject x="196" y="334" width="238" height="160"><div xmlns="http://www.w3.org/1999/xhtml">
+    <p class="t">Analgésicos</p>
+    <ul>
+      <li>Alerta de desvio de custo durante a obra</li>
+      <li>Mostra a causa no processo, não só o sintoma [CBIC p.31]</li>
+      <li>O conhecimento fica na empresa, não só na cabeça de alguém</li>
+      <li>Entrada de dados leve e treinamento embutido: a barreira é de pessoas, 83% [CBIC p.44]</li>
+      <li>Preço de PME, sem consultoria cara <span class="h">[H]</span></li>
+    </ul></div></foreignObject>
+
+  <!-- Ganhos -->
+  <foreignObject x="560" y="98" width="215" height="140"><div xmlns="http://www.w3.org/1999/xhtml">
+    <p class="t">Ganhos</p>
+    <ul>
+      <li>Orçar com segurança e manter a margem</li>
+      <li>Entregar no prazo e ter credibilidade</li>
+      <li>Ganhar contratos e acesso a crédito</li>
+      <li>Menos incêndios e mais tempo para crescer</li>
+      <li>Ferramenta simples que a equipe usa <span class="h">[H]</span></li>
+    </ul></div></foreignObject>
+
+  <!-- Tarefas -->
+  <foreignObject x="800" y="215" width="150" height="190"><div xmlns="http://www.w3.org/1999/xhtml">
+    <p class="t">Tarefas</p>
+    <ul>
+      <li>Orçar obras e ganhar concorrências</li>
+      <li>Planejar e controlar custo e prazo</li>
+      <li>Comprar e controlar materiais</li>
+      <li>Gerir equipe e subcontratados</li>
+      <li>Prestar contas ao cliente ou contratante</li>
+    </ul></div></foreignObject>
+
+  <!-- Dores -->
+  <foreignObject x="560" y="345" width="215" height="150"><div xmlns="http://www.w3.org/1999/xhtml">
+    <p class="t">Dores</p>
+    <ul>
+      <li>Custo imprevisível, mais admitido por PMEs [CBIC p.27]</li>
+      <li>Obras começam sem projeto detalhado: só 31% começam bem [CBIC p.25]</li>
+      <li>Planilhas e WhatsApp, e o que se aprende se perde <span class="h">[H]</span></li>
+      <li>Mão de obra difícil, 79% [CBIC p.16]; sem treinamento, 54% [p.21]</li>
+      <li>Desperdício de 10% a 30% do material [SEMIL]</li>
+    </ul></div></foreignObject>
+</svg>
+</div></div>
+</div>

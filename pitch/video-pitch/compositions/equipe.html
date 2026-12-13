@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0;overflow:hidden;background:#16181D;font-family:Inter,sans-serif;color:#fff}
+    #root .shot{position:absolute;inset:0;overflow:hidden;background:#16181D}
+    #root .disp{font-family:Outfit,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.02;margin:0}
+    #root .memo{position:absolute;display:block}
+    #e1-memo{left:150px;top:300px;width:600px}
+    #e1-txt{position:absolute;left:860px;top:290px;width:920px}
+    #e1-k{font:700 30px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FFC21A;margin:0 0 24px}
+    #e1-name{font-size:150px}
+    #e1-role{font-size:46px;color:#C9C6BF;margin-top:22px}
+    #e1-inst{display:flex;align-items:center;gap:28px;margin-top:70px;font-size:36px;color:#C9C6BF}
+    #e1-logo{height:90px;padding:14px 22px;background:#fff;border-radius:14px;box-sizing:border-box;display:block}
+    #e2-l1{position:absolute;left:150px;top:220px;font-size:150px;color:#C9C6BF}
+    #e2-l2{position:absolute;left:150px;top:400px;font-size:150px;color:#fff}
+    #e2-l2 span{color:#16181D;background:#FFC21A;padding:0 .1em}
+    #e2-mark{position:absolute;left:150px;top:690px;display:flex;align-items:center;gap:26px;font:700 84px Outfit,sans-serif;letter-spacing:-.03em}
+    #e2-mark svg{width:110px;height:110px}
+    #e2-mark i{font-style:normal;color:#FFC21A}
+    #e2-memo{left:1380px;top:640px;width:380px}
+  </style>
+  <div id="root" data-composition-id="equipe" data-width="1920" data-height="1080">
+    <div id="e1" class="shot clip" data-start="0" data-duration="4.65" data-track-index="0">
+      <svg id="e1-memo" class="memo" viewBox="0 0 200 150" aria-hidden="true" overflow="visible"><g class="m-body">
+<ellipse cx="100" cy="138" rx="80" ry="8" fill="#000" opacity=".2"/>
+<path d="M26 100 C26 42 60 18 100 18 C140 18 174 42 174 100 Z" fill="#FFC21A" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/>
+<path d="M90 19 C92 40 92 70 90 100 M110 19 C108 40 108 70 110 100" fill="none" stroke="#E0A300" stroke-width="5"/>
+<path d="M40 46 C48 34 60 28 70 26" fill="none" stroke="#FFE07A" stroke-width="6" stroke-linecap="round"/>
+<g class="m-face m-f-feliz"><path d="M58 53 q12 -8 24 0 M118 53 q12 -8 24 0" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round"/><ellipse class="m-eye" cx="70" cy="68" rx="7" ry="10" fill="#0E0F12"/><ellipse class="m-eye" cx="130" cy="68" rx="7" ry="10" fill="#0E0F12"/><ellipse cx="50" cy="86" rx="9" ry="5" fill="#F08A24" opacity=".5"/><ellipse cx="150" cy="86" rx="9" ry="5" fill="#F08A24" opacity=".5"/><path d="M82 82 q18 14 36 0" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round"/></g>
+<g class="m-face m-f-alerta" opacity="0"><path d="M56 50 l26 -6 M144 50 l-26 -6" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="10" fill="#0E0F12"/><circle cx="130" cy="70" r="10" fill="#0E0F12"/><circle cx="73" cy="66" r="3" fill="#fff"/><circle cx="133" cy="66" r="3" fill="#fff"/><ellipse cx="100" cy="88" rx="7" ry="6" fill="#0E0F12"/><path d="M184 8 v24" stroke="#E0A300" stroke-width="7" stroke-linecap="round"/><circle cx="184" cy="44" r="4.5" fill="#E0A300"/></g>
+<g class="m-face m-f-wink" opacity="0"><path d="M58 56 q12 -7 24 0 M118 54 q12 -7 24 0" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round"/><ellipse cx="70" cy="68" rx="7" ry="10" fill="#0E0F12"/><path d="M120 70 q10 6 20 0" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="86" rx="9" ry="5" fill="#F08A24" opacity=".5"/><ellipse cx="150" cy="86" rx="9" ry="5" fill="#F08A24" opacity=".5"/><path d="M84 84 q18 10 32 -2" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round"/></g>
+<rect x="8" y="96" width="184" height="22" rx="11" fill="#E0A300" stroke="#0E0F12" stroke-width="5"/>
+</g></svg>
+      <div id="e1-txt">
+        <p id="e1-k">Equipe</p>
+        <h2 id="e1-name" class="disp">Matheus Ryan</h2>
+        <p id="e1-role">Ideia, pesquisa e produto · dados do setor + IA</p>
+        <div id="e1-inst"><img id="e1-logo" src="assets/senai-cimatec.png" alt="SENAI CIMATEC"><span>Ideação e Criatividade</span></div>
+      </div>
+    </div>
+    <div id="e2" class="shot clip" data-start="4.65" data-duration="5.25" data-track-index="0">
+      <h2 id="e2-l1" class="disp">A obra termina.</h2>
+      <h2 id="e2-l2" class="disp"><span>O conhecimento fica.</span></h2>
+      <div id="e2-mark"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#FFC21A"/><path d="M24 98V78a10 10 0 0 1 20 0V98M48 98V62a10 10 0 0 1 20 0V98M72 98V46a10 10 0 0 1 20 0V98" fill="none" stroke="#16181D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(2 -10)"/></svg><span>memor<i>IA</i></span></div>
+      <svg id="e2-memo" class="memo" viewBox="0 0 200 150" aria-hidden="true" overflow="visible"><g class="m-body">
+<ellipse cx="100" cy="138" rx="80" ry="8" fill="#000" opacity=".2"/>
+<path d="M26 100 C26 42 60 18 100 18 C140 18 174 42 174 100 Z" fill="#FFC21A" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/>
+<path d="M90 19 C92 40 92 70 90 100 M110 19 C108 40 108 70 110 100" fill="none" stroke="#E0A300" stroke-width="5"/>
+<path d="M40 46 C48 34 60 28 70 26" fill="none" stroke="#FFE07A" stroke-width="6" stroke-linecap="round"/>
+<g class="m-face m-f-feliz"><path d="M58 53 q12 -8 24 0 M118 53 q12 -8 24 0" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round"/><ellipse class="m-eye" cx="70" cy="68" rx="7" ry="10" fill="#0E0F12"/><ellipse class="m-eye" cx="130" cy="68" rx="7" ry="10" fill="#0E0F12"/><ellipse cx="50" cy="86" rx="9" ry="5" fill="#F08A24" opacity=".5"/><ellipse cx="150" cy="86" rx="9" ry="5" fill="#F08A24" opacity=".5"/><path d="M82 82 q18 14 36 0" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round"/></g>
+<g class="m-face m-f-alerta" opacity="0"><path d="M56 50 l26 -6 M144 50 l-26 -6" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="10" fill="#0E0F12"/><circle cx="130" cy="70" r="10" fill="#0E0F12"/><circle cx="73" cy="66" r="3" fill="#fff"/><circle cx="133" cy="66" r="3" fill="#fff"/><ellipse cx="100" cy="88" rx="7" ry="6" fill="#0E0F12"/><path d="M184 8 v24" stroke="#E0A300" stroke-width="7" stroke-linecap="round"/><circle cx="184" cy="44" r="4.5" fill="#E0A300"/></g>
+<g class="m-face m-f-wink" opacity="0"><path d="M58 56 q12 -7 24 0 M118 54 q12 -7 24 0" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round"/><ellipse cx="70" cy="68" rx="7" ry="10" fill="#0E0F12"/><path d="M120 70 q10 6 20 0" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="86" rx="9" ry="5" fill="#F08A24" opacity=".5"/><ellipse cx="150" cy="86" rx="9" ry="5" fill="#F08A24" opacity=".5"/><path d="M84 84 q18 10 32 -2" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round"/></g>
+<rect x="8" y="96" width="184" height="22" rx="11" fill="#E0A300" stroke="#0E0F12" stroke-width="5"/>
+</g></svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const OM = "100 130";
+    function mface(s,name,t){
+      tl.to("#"+s+" .m-body",{scaleY:.88,scaleX:1.08,svgOrigin:OM,duration:.1,ease:"power2.in"},t-.1);
+      tl.to("#"+s+" .m-face",{opacity:0,duration:.04},t);
+      tl.to("#"+s+" .m-f-"+name,{opacity:1,duration:.04},t);
+      tl.to("#"+s+" .m-body",{scaleY:1,scaleX:1,svgOrigin:OM,duration:.45,ease:"back.out(3)"},t);
+    }
+    tl.fromTo("#e1-memo",{y:300,opacity:0},{y:0,opacity:1,duration:.6,ease:"back.out(1.8)"},0.1);
+    tl.fromTo("#e1-memo .m-body",{y:0,rotation:-2},{y:-10,rotation:2,svgOrigin:OM,duration:1.2,ease:"sine.inOut",yoyo:true,repeat:2},0.7);
+    tl.fromTo("#e1-k",{opacity:0},{opacity:1,duration:.3},0.3);
+    tl.fromTo("#e1-name",{y:60,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out"},0.4);
+    tl.fromTo("#e1-role",{y:40,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out"},0.8);
+    tl.fromTo("#e1-inst",{y:40,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out"},1.2);
+
+    tl.fromTo("#e2-l1",{y:60,opacity:0},{y:0,opacity:1,duration:.55,ease:"power3.out"},5.75);
+    tl.fromTo("#e2-l2",{y:60,opacity:0},{y:0,opacity:1,duration:.55,ease:"power3.out"},7.0);
+    tl.fromTo("#e2-mark",{scale:.6,opacity:0},{scale:1,opacity:1,transformOrigin:"0% 50%",duration:.5,ease:"back.out(2)"},4.75);
+    tl.fromTo("#e2-memo",{y:300,opacity:0},{y:0,opacity:1,duration:.6,ease:"back.out(1.8)"},5.0);
+    mface("e2-memo","wink",8.2);
+    window.__timelines["equipe"] = tl;
+  </script>
+</template>

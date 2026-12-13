@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "pitch", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8765", "-d", "pitch"], "port": 8765 }
+  ]
+}

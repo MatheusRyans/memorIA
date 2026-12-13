@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pitch memorIA</title>
+<meta name="claude:search" content="Apresentação de slides em tela cheia do pitch da memorIA, plataforma que guarda o que cada obra ensinou para construtoras pequenas e médias. Avança com as setas do teclado, revela o conteúdo por clique, tem vídeo e telas animadas do produto. Visual de obra em amarelo, concreto e cimento, com o mascote Memo. Também: deck, pitch deck, slideshow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Palco 1920x1080 escalado; um slide por vez.
+   .a = entra sozinho, em cascata. [data-s="n"] = só aparece no clique n. [data-out="n"] = some no clique n.
+   Troca de capítulo (data-ch) = faixa zebrada; dentro do capítulo = empurrão. */
+:root{--dark:#16181D;--ink:#0E0F12;--yel:#FFC21A;--cim:#EDEBE6;--aco:#4D5057;--card:#24272E;--mut:#C9C6BF;--brim:#E0A300;--amber:#8A5D00;--line:#D6D3CB;--body:#2B2D33;--orange:#F08A24;--red:#D64532;
+--f:"Inter",system-ui,sans-serif;--fd:"Space Grotesk","Inter",sans-serif;--out:cubic-bezier(.2,.8,.2,1);--back:cubic-bezier(.3,1.5,.5,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0c0f;overflow:hidden;font-family:var(--f);color:var(--dark)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--dark)}
+.slide{position:absolute;inset:0;background:var(--cim);padding:110px 140px 130px;display:none;flex-direction:column;overflow:hidden}
+.slide.on,.slide.leaving{display:flex}
+.slide.dark{background:var(--dark);color:#fff}
+h1,h2,h3{font-family:var(--fd);font-weight:700;margin:0;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:84px;line-height:1.04;margin-bottom:44px;max-width:1450px}
+p{margin:0}
+.abs{position:absolute}
+.kicker{display:flex;align-items:center;gap:18px;font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--aco);margin-bottom:26px}
+.dark .kicker{color:var(--yel)}
+.kicker .num{font-family:var(--fd);background:var(--dark);color:var(--yel);border-radius:8px;padding:4px 12px;letter-spacing:0}
+.dark .kicker .num{background:var(--yel);color:var(--dark)}
+.hl{position:relative;white-space:nowrap;z-index:0}
+.hl::before{content:"";position:absolute;inset:4px -12px 0;background:var(--yel);z-index:-1;transform-origin:left;transform:scaleX(0)}
+.slide.on .hl::before{animation:wipe .7s cubic-bezier(.7,0,.2,1) forwards;animation-delay:var(--hd,.9s)}
+.dark .hl{color:var(--dark)}
+.tag{display:inline-block;font:700 18px var(--f);color:var(--amber);background:#FFF0C2;border-radius:6px;padding:4px 11px;vertical-align:5px;letter-spacing:.06em;text-transform:uppercase}
+sup{font:700 .58em var(--f);color:var(--amber);letter-spacing:0;margin-left:.15em}
+.dark sup,.ondark sup{color:var(--yel)}
+svg{display:block;overflow:visible}
+
+/* marcas fixas */
+.senai{position:absolute;right:64px;bottom:44px;height:60px;padding:12px 18px;background:#fff;border-radius:12px;display:flex;align-items:center;z-index:3}
+.senai img{height:100%;display:block}
+.mark{position:absolute;left:140px;bottom:56px;display:flex;align-items:center;gap:14px;font:700 30px/1 var(--fd);letter-spacing:-.03em;z-index:3}
+.mark svg{width:42px;height:42px}
+.mark .ia{color:var(--amber)}
+.paga~.mark .ia{color:var(--dark)}.dark .mark,.ground .mark{color:#fff}.dark .mark .ia,.ground .mark .ia{color:var(--yel)}
+.pg{position:absolute;right:140px;top:64px;font:600 22px var(--fd);color:var(--aco);z-index:3}
+.dark .pg{color:var(--mut)}
+
+/* Memo e pessoas */
+.memo{position:absolute;z-index:2;pointer-events:none}
+.memo svg,.pess svg{width:100%;height:auto}
+.memo .body{transform-origin:50% 92%;animation:bob 3.2s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 3.7s infinite}
+.memo .dots circle{animation:dot 1.2s infinite}
+.memo .dots circle:nth-child(2){animation-delay:.2s}.memo .dots circle:nth-child(3){animation-delay:.4s}
+.slide.on .memo:not([data-s]):not(.road){animation:memoIn .9s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--md,.5s)}
+.pess{position:absolute}
+.pess .corpo{transform-origin:150px 530px;animation:respira 3s ease-in-out infinite alternate}
+.bubble{position:absolute;z-index:2;background:#fff;color:var(--dark);font:600 30px/1.25 var(--f);padding:20px 30px;border-radius:28px;box-shadow:0 18px 44px rgb(0 0 0/.18);max-width:520px}
+.bubble::after{content:"";position:absolute;bottom:-11px;left:var(--tx,50%);width:24px;height:24px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:4px}
+.bubble.up::after{bottom:auto;top:-11px}
+.bubble.esq::after{bottom:auto;left:0;top:var(--ty,50%)}
+.dark .bubble{background:var(--cim)}
+.bubble.y{background:var(--yel)!important}
+.slide.on .bubble:not([data-s]){animation:pop .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--bd,1.2s)}
+
+/* entradas */
+.slide.on .a{animation:rise .7s var(--out) both;animation-delay:var(--d,0s)}
+.slide.on .a.pop{animation-name:pop;animation-timing-function:var(--back)}
+.slide.on .a.left{animation-name:fromLeft}
+.slide.on .a.fade{animation-name:fade}
+.slide.on .a.grow{animation-name:grow;transform-box:fill-box;transform-origin:50% 100%}
+[data-s]{opacity:0;visibility:hidden}
+[data-s].in{opacity:1;visibility:visible;animation:pop .5s var(--back) both;animation-delay:var(--sd,0s)}
+[data-s].in.up{animation:rise .5s var(--out) both;animation-delay:var(--sd,0s)}
+[data-s].in.fade{animation:fade .5s both;animation-delay:var(--sd,0s)}
+[data-out]{transition:opacity .25s,transform .25s}
+[data-out].gone{opacity:0;transform:translateY(-24px);pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes fromLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes wipe{to{transform:scaleX(1)}}
+@keyframes memoIn{0%{opacity:0;transform:translateY(160px) scale(.7)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes dot{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes respira{to{transform:scaleY(1.014)}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* capa */
+.cover{justify-content:center;padding-left:160px}
+.cover .logo{display:flex;align-items:center;gap:34px;margin-bottom:46px}
+.cover .logo svg{width:170px;height:170px}
+.cover h1{font-size:190px;line-height:.9;color:#fff}
+.cover h1 span{color:var(--yel)}
+.cover .tagline{font:500 50px/1.2 var(--fd);color:var(--cim);max-width:1050px;letter-spacing:-.01em}
+.cover .meta{display:flex;gap:80px;margin-top:84px;font-size:22px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.cover .meta b{display:block;color:#fff;font:600 34px var(--f);margin-top:10px;letter-spacing:0;text-transform:none}
+.stripe{position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(-45deg,var(--yel) 0 34px,var(--dark) 34px 68px);transform-origin:left}
+.slide.on .stripe{animation:bar 1s cubic-bezier(.7,0,.2,1) both}
+.arcs{position:absolute;right:-60px;top:-40px;width:900px;opacity:.07}
+.arcs path{stroke-dasharray:600;stroke-dashoffset:600}
+.slide.on .arcs path{animation:draw 2.2s ease forwards}
+.slide.on .arcs path:nth-child(2){animation-delay:.3s}.slide.on .arcs path:nth-child(3){animation-delay:.6s}
+
+/* índice: estrada */
+#road{inset:0;width:1920px;height:1080px}
+.slide.on #road .leito{stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 2.6s cubic-bezier(.4,0,.3,1) .3s forwards}
+.stop{position:absolute;width:260px;margin-left:-130px;text-align:center;font:700 34px/1.1 var(--fd);letter-spacing:-.02em}
+.stop i{font-style:normal;display:flex;align-items:center;justify-content:center;width:88px;height:88px;margin:0 auto;border-radius:24px;background:var(--yel);border:5px solid var(--ink);font-size:36px}
+.stop.cima{display:flex;flex-direction:column-reverse;gap:18px}.stop.baixo i{margin-bottom:18px}
+.slide.on .stop{animation:pop .5s var(--back) both;animation-delay:var(--d)}
+.memo.road{width:190px;left:0;top:0;offset-rotate:0deg;offset-anchor:50% 100%}
+.slide.on .memo.road{animation:anda 2.9s cubic-bezier(.4,0,.3,1) .3s both}
+@keyframes anda{from{offset-distance:0%}to{offset-distance:93%}}
+
+/* causas: escada travada */
+.falta{position:absolute;background:#fff;border:5px dashed var(--ink);border-bottom:0;padding:26px 24px 0 30px}
+.falta h3{font-size:35px;line-height:1.08;margin:0 0 18px 84px;min-height:64px;display:flex;align-items:center;text-wrap:wrap}
+.letra{position:absolute;left:28px;top:26px;width:64px;height:64px;border-radius:16px;background:var(--dark);color:var(--yel);font:700 38px/64px var(--fd);text-align:center}
+.st{display:flex;align-items:center;gap:18px;margin-top:16px;font:600 25px/1.2 var(--f)}
+.st b{font:700 66px/1 var(--fd);letter-spacing:-.05em;color:var(--red);width:132px;flex:none}
+.st svg{width:104px;height:104px;margin-right:28px;flex:none}
+.alto{position:absolute;bottom:180px;background:#D9D6CE;border:4px solid #C2BEB4;border-bottom:0;text-align:center;font:700 40px var(--fd);color:#8F8B82;padding-top:14px}
+.rodape{position:absolute;left:470px;bottom:38px;width:1090px;min-height:76px;display:block;font-size:25px;line-height:1.35;color:var(--mut);text-wrap:balance;z-index:3}
+.rodape sup{color:var(--yel)}
+
+/* diferencial: a subida */
+.deg{position:absolute;width:328px;background:var(--card);border:4px solid #4D5057;padding:20px 26px;color:#A9ACB3;transition:background .35s,color .35s,border-color .35s}
+.deg b{display:block;font:700 52px/1 var(--fd)}
+.deg strong{display:block;font:700 38px/1.1 var(--fd);letter-spacing:-.02em;margin:6px 0}
+.deg span{font-size:27px;line-height:1.25}
+.deg:nth-of-type(1),.slide[data-step="1"] .deg{background:var(--yel);border-color:var(--ink);color:var(--dark);transition-delay:var(--t)}
+.sobe{position:absolute;inset:0;pointer-events:none}
+.slide[data-step="1"] .sobe{animation:sobe 4.4s ease-in-out forwards}
+@keyframes sobe{0%{transform:none}10%{transform:translate(164px,-190px)}20%,25%{transform:translate(328px,-90px)}35%{transform:translate(492px,-280px)}45%,50%{transform:translate(656px,-180px)}60%{transform:translate(820px,-370px)}70%,75%{transform:translate(984px,-270px)}85%{transform:translate(1148px,-440px)}95%,100%{transform:translate(1312px,-360px)}}
+.comp{position:absolute;top:290px;width:800px;height:566px;border:5px solid var(--ink);border-radius:30px;padding:30px 46px}
+.comp h3{font-size:50px}
+.comp svg{width:700px;height:260px;margin:8px 0 22px}
+.comp ul{list-style:none;margin:0;padding:0;font:600 32px/1.25 var(--f)}
+.comp li{padding:9px 0 9px 34px;position:relative}
+.comp li::before{content:"";position:absolute;left:0;top:22px;width:16px;height:16px;background:var(--dark);border-radius:4px}
+
+/* consequências: fachada */
+.chao{position:absolute;left:0;right:0;bottom:0;background:var(--dark);border-top:5px solid var(--ink)}
+.fachada{position:absolute;left:100px;right:100px;top:316px;height:584px;background:#CFCBC2;border:5px solid var(--ink);border-bottom:0}
+.fachada::before{content:"";position:absolute;left:-26px;right:-26px;top:-5px;height:34px;background:#B8B4AB;border:5px solid var(--ink);border-radius:6px}
+.wins{position:absolute;left:34px;right:34px;top:66px;display:grid;grid-template-columns:repeat(5,1fr);gap:34px}
+.win{text-align:center;font:700 30px/1.16 var(--fd);letter-spacing:-.02em}
+.win>div{position:relative;height:316px;background:var(--card);border:6px solid var(--ink);border-radius:10px;overflow:hidden;margin-bottom:22px}
+.win>div svg{position:absolute;inset:26px;width:calc(100% - 52px);height:calc(100% - 52px)}
+.win>div::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#B8B4AB 0 22px,#A8A49B 22px 26px);transition:transform .55s cubic-bezier(.6,0,.2,1)}
+.win.in>div::after{transform:translateY(-101%)}
+.win[data-s]{opacity:1;visibility:visible;animation:none}
+.win span{opacity:0;transition:opacity .4s .25s}.win.in span{opacity:1}
+.racha path{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1s ease}
+.slide[data-step="1"] .racha path{stroke-dashoffset:720}.slide[data-step="2"] .racha path{stroke-dashoffset:540}.slide[data-step="3"] .racha path{stroke-dashoffset:360}.slide[data-step="4"] .racha path{stroke-dashoffset:180}.slide[data-step="5"] .racha path{stroke-dashoffset:0}
+
+/* dados */
+.cem{position:absolute;left:140px;top:290px;width:700px}
+.cem .grade{display:grid;grid-template-columns:repeat(10,1fr);gap:9px 12px}
+.cem .grade svg{width:100%;height:auto}
+.cem .c{fill:#CFCBC2}
+.slide.on .cem .ac .c{animation:acende .35s var(--back) forwards;animation-delay:var(--d)}
+@keyframes acende{to{fill:var(--yel)}}
+.cem .txt{display:flex;align-items:center;gap:30px;margin-top:22px}
+.cem .txt b{font:700 120px/1 var(--fd);letter-spacing:-.05em}
+.cem .txt span{font-size:29px;line-height:1.25;font-weight:500}
+.painel{position:absolute;left:920px;width:860px;border-radius:24px;padding:30px 40px}
+.painel h3{font-size:34px;margin-bottom:18px}
+.bl{margin-top:12px}
+.bl div{display:flex;align-items:center;height:54px}
+.bl i{display:block;height:54px;background:var(--dark);width:470px;flex:none;color:#fff;font:600 25px/54px var(--f);padding-left:18px;border-radius:8px 0 0 8px}
+.bl u{display:block;flex:none;height:54px;background:var(--red);border-radius:0 8px 8px 0;transform-origin:left}
+.in .bl u{animation:bar .8s var(--out) .6s both}
+.bl b{font:700 54px/1 var(--fd);margin-left:18px;letter-spacing:-.03em}
+.plan{position:absolute;left:510px;top:74px;bottom:34px;border-left:5px dashed var(--ink)}
+.in .tj{animation:cai .6s cubic-bezier(.5,0,.9,.6) both;animation-delay:var(--d)}
+@keyframes cai{from{transform:translateY(-230px)}to{transform:none}}
+
+/* vídeo */
+.vid{padding:0;background:#000}
+.vid video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.vid .hint{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);font:600 22px var(--f);color:#fff;background:rgb(0 0 0/.6);padding:12px 22px;border-radius:30px;display:none;z-index:4}
+
+/* segmento */
+.cena{inset:0;width:1920px;height:1080px}
+.rot{position:absolute;top:832px;font:700 50px/1 var(--fd);letter-spacing:-.03em;color:#fff}
+.rot span{display:block;font:500 32px/1.2 var(--f);color:var(--yel);margin-top:12px;letter-spacing:0}
+.rot.off{color:#A9A69F}.rot.off span{color:#A9A69F}
+
+/* público-alvo */
+.paga{position:absolute;left:0;top:0;bottom:0;width:720px;background:var(--yel)}
+.fila{position:absolute;left:790px;top:380px;width:1020px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fila .pess{position:relative}
+.fila p{font:700 30px/1.15 var(--fd);text-align:center;letter-spacing:-.02em;margin-top:22px}
+
+/* persona */
+.linha{display:flex;align-items:center;gap:16px;font:700 36px var(--fd);letter-spacing:-.02em}
+.linha svg{width:66px;height:66px}
+.fer{display:flex;gap:18px}
+.fer span{display:flex;align-items:center;gap:14px;background:#fff;border:4px solid var(--ink);border-radius:18px;padding:12px 24px 12px 16px;font:600 28px var(--f)}
+.fer svg{width:50px;height:50px}
+
+/* dores e ganhos */
+.flood{position:absolute;inset:0;background:var(--yel);clip-path:circle(0 at 470px 560px);transition:clip-path .8s cubic-bezier(.6,0,.2,1)}
+.slide[data-step="1"] .flood{clip-path:circle(1800px at 470px 560px)}
+.trio{position:absolute;left:800px;top:330px;width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.trio div{text-align:center;font:700 35px/1.15 var(--fd);letter-spacing:-.02em}
+.trio svg{width:230px;height:230px;margin:0 auto 30px;border-radius:40px}
+.trio.d svg{background:var(--card)}.trio.g svg{background:#fff}
+.trio.g{color:var(--dark)}
+.sono .mark,.sono .mark .ia,.sono .pg{transition:color .5s}
+.sono[data-step="1"] .mark,.sono[data-step="1"] .mark .ia,.sono[data-step="1"] .pg{color:var(--dark)}
+
+/* antes e depois */
+.meio{position:absolute;top:0;bottom:0;width:960px}
+.meio h2{position:absolute;left:100px;top:166px;font-size:68px;margin:0;white-space:nowrap}
+.meio .fr{position:absolute;left:100px;top:254px;font-size:36px;font-weight:500}
+.casas{position:absolute;left:400px;width:510px}
+
+/* proposta */
+.vp-statement{font:700 66px/1.12 var(--fd);letter-spacing:-.03em;max-width:1180px;margin-bottom:58px}
+.vp{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1640px}
+.vp div{background:var(--card);border-radius:22px;padding:36px 34px;border-top:8px solid var(--yel)}
+.vp svg{width:56px;height:56px;margin-bottom:18px}
+.vp b{display:block;font:700 32px/1.12 var(--fd);color:#fff;margin-bottom:14px;letter-spacing:-.02em}
+.vp p{font-size:23px;line-height:1.4;color:var(--mut)}
+.vp small{display:block;font-size:18px;color:#A3A6AD;margin-top:14px;line-height:1.35}
+
+/* telas */
+.trilha{position:absolute;left:140px;top:176px;width:470px;display:flex;justify-content:space-between;font:600 22px var(--f);color:#8E9198}
+.trilha::before{content:"";position:absolute;left:14px;right:14px;top:12px;height:5px;background:#33363E}
+.trilha span{position:relative;padding-top:42px}
+.trilha span::before{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#33363E;border:5px solid var(--dark)}
+.trilha span{text-align:center}.trilha span::before{left:50%;margin-left:-14px}
+.trilha span:first-child{text-align:left}.trilha span:first-child::before{left:0;margin:0}
+.trilha span:last-child{text-align:right}.trilha span:last-child::before{left:auto;right:0;margin:0}
+.trilha .at{color:var(--yel)}.trilha .at::before,.trilha .ok::before{background:var(--yel)}
+.tela h2{position:absolute;left:140px;top:290px;width:490px;font-size:66px;margin:0}
+.note{position:absolute;left:690px;top:120px;width:1120px;height:700px;background:#33363E;border-radius:34px;padding:26px;border:4px solid #4D5057}
+.note::after{content:"";position:absolute;left:-50px;right:-50px;bottom:-40px;height:38px;background:#4D5057;border-radius:6px 6px 34px 34px}
+.scr{position:relative;height:100%;background:var(--cim);color:var(--dark);border-radius:14px;overflow:hidden;padding:30px 40px;font-size:26px}
+.scr .top{display:flex;align-items:center;gap:14px;font:600 23px var(--f);color:var(--aco);margin-bottom:22px}
+.scr .top svg{width:38px;height:38px}
+.scr h3{font-size:46px}
+.bx{background:#fff;border:2px solid var(--line);border-radius:18px;padding:22px 28px}
+.etapa{display:flex;align-items:center;gap:18px;margin-top:14px;font-weight:600}
+.etapa span{width:150px}.etapa b{width:160px;white-space:nowrap;text-align:right;font:700 30px var(--fd)}
+.etapa div{flex:1;height:40px;background:var(--cim);border-radius:8px}
+.etapa i{display:block;height:40px;background:var(--dark);border-radius:8px;transform-origin:left}
+.slide.on .etapa i{animation:bar 1s var(--out) both;animation-delay:var(--d)}
+.fala{display:flex;align-items:center;gap:24px;background:var(--dark);color:#fff;border-radius:18px;padding:22px 30px}
+.fala svg{width:110px;flex:none}
+.fala small{display:block;font:600 21px var(--f);color:var(--yel);margin-bottom:6px}
+.fala b{font:700 34px/1.15 var(--fd);letter-spacing:-.02em}
+.onda{display:flex;align-items:center;gap:7px;height:90px;flex:1}
+.onda i{flex:1;background:var(--yel);border-radius:5px;height:var(--h);animation:onda .9s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes onda{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.campo{display:flex;gap:20px;align-items:baseline;padding:13px 0;border-top:2px solid var(--line);font:600 27px/1.2 var(--f)}
+.campo:first-of-type{border-top:0}
+.campo span{width:190px;flex:none;font-size:22px;color:var(--aco)}
+.obr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.obr .bx{padding:18px 22px;font:700 27px/1.15 var(--fd)}
+.obr svg{width:84px;height:84px;margin-bottom:8px}
+.obr .alvo{transition:background .4s,border-color .4s}
+.slide[data-step="1"] .alvo,.slide[data-step="2"] .alvo{background:var(--yel);border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--yel);color:var(--dark);border-radius:12px;padding:14px 24px;font:700 26px var(--f);margin-top:14px}
+.cursor{position:absolute;width:46px;z-index:4}
+[data-s].in.cursor{animation:clica 1.3s cubic-bezier(.5,0,.2,1) both}
+@keyframes clica{0%{opacity:0;transform:translate(260px,120px)}15%{opacity:1}70%{transform:none}82%{transform:scale(.8)}100%{opacity:1;transform:none}}
+.ilus{position:absolute;left:690px;top:876px;font-size:22px;color:var(--mut)}
+
+.nh{position:relative;height:58px}.nh h3{position:absolute;left:0;top:0}
+.nbs{display:flex;align-items:flex-end;gap:10px;height:200px}
+.nb{flex:1;background:#DAD7CF;border-radius:12px 12px 0 0;padding:10px 16px;color:#77746C;transition:background .5s .5s,color .5s .5s;display:flex;gap:10px;font:600 21px/34px var(--f)}
+.nb b{font:700 32px/34px var(--fd)}
+.nb.on,.slide[data-step="2"] .nb.vai{background:var(--yel);color:var(--dark)}
+.bx small{font:600 22px var(--f);color:var(--aco)}
+.tk{display:flex;align-items:center;gap:18px;font:600 28px var(--f);margin-top:12px}
+.tk svg{width:40px;height:40px;flex:none}
+.cx{position:relative;width:40px;height:40px;flex:none}.cx [data-s]{position:absolute;inset:0}
+
+/* uso de IA */
+.ia4{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:6px}
+.ia4 div{text-align:center;font:500 27px/1.3 var(--f);color:var(--body)}
+.ia4 svg{width:100%;height:270px;background:#fff;border:5px solid var(--ink);border-radius:28px;padding:30px;margin-bottom:22px}
+.ia4 b{display:block;font:700 40px/1.1 var(--fd);letter-spacing:-.02em;color:var(--dark);margin-bottom:8px}
+.rev{display:flex;align-items:center;gap:22px;align-self:flex-start;background:var(--yel);border-radius:20px;padding:20px 34px;font:700 36px var(--fd);letter-spacing:-.02em;margin-top:44px}
+.rev svg{width:56px;height:56px}
+
+/* equipe e fontes */
+.team{justify-content:center}
+.member{display:flex;align-items:center;gap:50px;margin:24px 0 70px}
+.avatar{width:200px;height:200px;border-radius:50px;background:var(--yel);display:flex;align-items:center;justify-content:center;font:700 86px var(--fd);color:var(--dark)}
+.member h3{font-size:92px;color:#fff}
+.member p{font-size:30px;color:var(--mut);margin-top:10px}
+.thanks{font:700 150px/1 var(--fd);color:var(--yel);letter-spacing:-.04em}
+.team .meta{font-size:26px;color:var(--mut);margin-top:28px}
+.font{display:grid;grid-template-columns:74px 1fr 74px 1fr;gap:0 26px;align-items:start;margin-top:18px}
+.font i{font:700 34px/62px var(--fd);width:62px;height:62px;text-align:center;border-radius:20px;background:var(--dark);color:var(--yel)}
+.font i{margin-top:18px}.font div{height:100%;padding:15px 16px 15px 0;border-top:3px solid var(--line);font-size:23px;line-height:1.34;color:var(--body)}
+.font b{display:block;margin-bottom:4px;font:700 27px/1.2 var(--fd);letter-spacing:-.02em;color:var(--dark)}
+
+/* transição e controles */
+#faixa{position:absolute;top:-40px;bottom:-40px;left:0;width:2700px;z-index:20;visibility:hidden;background:var(--yel);transform:translateX(-2800px) skewX(-14deg)}
+#faixa::before,#faixa::after{content:"";position:absolute;top:0;bottom:0;width:150px;background:repeating-linear-gradient(-45deg,var(--yel) 0 60px,var(--dark) 60px 120px)}
+#faixa::before{left:0}#faixa::after{right:0}
+#hud{position:fixed;left:0;right:0;bottom:0;height:5px;background:rgb(255 255 255/.08);z-index:5}
+#prog{height:100%;background:var(--yel);transition:width .4s}
+.nav{position:fixed;top:0;bottom:0;width:10%;z-index:4;cursor:pointer}
+#prev{left:0}#next{right:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 CAPA -->
+<section class="slide dark cover" data-ch="0">
+  <svg class="arcs" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#FFC21A" stroke-width="7" stroke-linecap="round"><path d="M24 98V78a10 10 0 0 1 20 0V98"/><path d="M48 98V62a10 10 0 0 1 20 0V98"/><path d="M72 98V46a10 10 0 0 1 20 0V98"/></g></svg>
+  <div class="logo a pop"><span data-sym></span><h1>memor<span>IA</span></h1></div>
+  <p class="tagline a">Cada obra concluída vira conhecimento para a próxima.</p>
+  <div class="meta">
+    <div class="a">Equipe<b>Matheus Ryan</b></div>
+    <div class="a">Disciplina<b>Ideação e Criatividade</b></div>
+    <div class="a">Professora<b>Talita de Oliveira Costa Silva</b></div>
+  </div>
+  <div class="memo" data-faces="feliz" style="width:500px;right:200px;top:330px;--md:1.1s"></div>
+  <div class="bubble" style="right:300px;top:200px;--tx:40%;--bd:1.8s">Oi! Eu sou o Memo.</div>
+  <div class="stripe"></div>
+</section>
+
+<!-- 2 ÍNDICE -->
+<section class="slide" data-ch="0">
+  <p class="kicker a">Roteiro</p>
+  <h2 class="a">O caminho desta obra</h2>
+  <svg id="road" class="abs" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div id="stops"></div>
+  <div class="memo road" data-faces="feliz"></div>
+</section>
+
+<!-- 3 PROBLEMA: CAUSAS -->
+<section class="slide ground" data-ch="1" data-steps="2">
+  <p class="kicker a"><span class="num">01</span>O problema · causas</p>
+  <h2 class="a" style="font-size:76px;max-width:1120px;margin-bottom:22px">A construção tropeça nos <span class="hl">primeiros degraus</span> da gestão</h2>
+  <div class="chao" style="top:900px"></div>
+  <div class="pess a" data-p="roberto" data-faces="calm worry sad" style="width:240px;left:150px;top:472px"></div>
+  <div class="falta a" style="--d:.7s;left:440px;top:560px;width:430px;height:340px"><span class="letra">G</span><h3>Planejar e capacitar</h3>
+    <div class="st" data-s="1"><b>31%</b><span>começam quase toda obra bem detalhada<sup>1</sup></span></div>
+    <div class="st" data-s="1" style="--sd:.35s"><b>54%</b><span>não têm programa de capacitação<sup>1</sup></span></div></div>
+  <div class="falta a" style="--d:.9s;left:870px;top:450px;width:430px;height:450px"><span class="letra">F</span><h3>Medir e guardar o que aprende</h3>
+    <div class="st" data-s="2"><b>30%</b><span>têm indicadores em todas as equipes<sup>2</sup></span></div>
+    <div class="st" data-s="2" style="--sd:.35s"><svg viewBox="0 0 140 140" aria-hidden="true"><g stroke="#0E0F12" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 24h78v52H44L26 92V76H12z" fill="#FFC21A"/><path d="M28 42h46M28 58h30" fill="none"/><rect x="66" y="66" width="60" height="54" rx="6" fill="#fff"/><path d="M66 84h60M66 102h60M86 66v54M106 66v54" fill="none" stroke-width="4"/></g></svg><span>lições somem no WhatsApp e nas planilhas <span class="tag" style="font-size:15px;vertical-align:2px">hipótese</span></span></div></div>
+  <div class="alto a" style="--d:1.05s;left:1300px;top:400px;width:96px">E</div><div class="alto a" style="--d:1.13s;left:1396px;top:355px;width:96px">D</div><div class="alto a" style="--d:1.21s;left:1492px;top:310px;width:96px">C</div><div class="alto a" style="--d:1.29s;left:1588px;top:265px;width:96px">B</div><div class="alto a" style="--d:1.37s;left:1684px;top:220px;width:96px">A</div>
+  <div class="memo" data-faces="calm pensa alerta" style="width:124px;left:1670px;top:126px;--md:1.7s"></div>
+  <p class="rodape a fade" style="--d:1.6s">Degraus do MPS.BR<sup>5</sup>, o modelo brasileiro que faz empresas de software evoluírem em 7 níveis. A leitura para a construção é nossa.</p>
+</section>
+
+<!-- 4 PROBLEMA: CONSEQUÊNCIAS -->
+<section class="slide ground" data-ch="1" data-steps="5" data-eixo="y">
+  <p class="kicker a"><span class="num">01</span>O problema · consequências</p>
+  <h2 class="a" style="font-size:72px">E o estrago <span class="hl">aparece na obra</span></h2>
+  <div class="fachada">
+    <div class="wins">
+      <div class="win" data-s="1"><div><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#0E0F12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="44" width="120" height="116" rx="10" fill="#EDEBE6"/><path d="M14 54a10 10 0 0 1 10-10h100a10 10 0 0 1 10 10v22H14z" fill="#D64532"/><path d="M44 32v22M104 32v22" stroke="#EDEBE6" stroke-width="9"/><path d="M34 98h14M66 98h14M98 98h14M34 126h14M66 126h14" fill="none"/></g><path d="M120 172l26-30 18 14 28-44" fill="none" stroke="#FFC21A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 106h26v26" fill="none" stroke="#FFC21A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Custo e prazo imprevisíveis</span></div>
+      <div class="win" data-s="2"><div><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#0E0F12" stroke-width="5" stroke-linejoin="round" fill="#FFC21A"><path d="M66 56l34-28 34 28v44H66z"/><path d="M4 136l34-28 34 28v44H4z"/><path d="M128 136l34-28 34 28v44h-68z"/></g><path d="M104 40l-9 16 12 12-10 18 6 14M42 120l-9 16 12 12-10 18 6 14M166 120l-9 16 12 12-10 18 6 14" fill="none" stroke="#D64532" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg></div><span>O mesmo erro, de obra em obra</span></div>
+      <div class="win" data-s="3"><div><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"><g fill="#D64532"><rect x="46" y="84" width="46" height="24" rx="3" transform="rotate(-14 69 96)"/><rect x="98" y="78" width="46" height="24" rx="3" transform="rotate(10 121 90)"/><rect x="74" y="54" width="46" height="24" rx="3" transform="rotate(4 97 66)"/><rect x="96" y="12" width="46" height="24" rx="3" transform="rotate(24 119 24)"/></g><path d="M10 100h180l-22 72H32z" fill="#FFC21A"/><path d="M4 100h192" stroke-width="10" stroke-linecap="round"/><path d="M66 112l6 50M100 112v50M134 112l-6 50" fill="none"/></g></svg></div><span>Material desperdiçado</span></div>
+      <div class="win" data-s="4"><div><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#0E0F12" stroke-width="5" fill="#FFC21A"><rect x="8" y="154" width="54" height="20" rx="8"/><rect x="8" y="134" width="54" height="20" rx="8"/><rect x="8" y="114" width="54" height="20" rx="8"/><rect x="8" y="94" width="54" height="20" rx="8"/><rect x="8" y="74" width="54" height="20" rx="8"/><rect x="73" y="154" width="54" height="20" rx="8"/><rect x="73" y="134" width="54" height="20" rx="8"/><rect x="73" y="114" width="54" height="20" rx="8"/><rect x="138" y="154" width="54" height="20" rx="8"/></g><path d="M34 36l60 40 60 44M154 88v34h-34" fill="none" stroke="#D64532" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>Menos margem e competitividade</span></div>
+      <div class="win" data-s="5"><div><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#0E0F12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M84 144h32v24H84zM58 172h84" fill="#C9C6BF" stroke-width="7"/><rect x="10" y="30" width="180" height="116" rx="12" fill="#EDEBE6"/></g><text x="100" y="108" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="58" fill="#D64532">51%</text></svg></div><span>insatisfeitos com a tecnologia<sup>2</sup></span></div>
+    </div>
+    <svg class="racha abs" style="inset:0;width:100%;height:100%" viewBox="0 0 1710 579" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#0E0F12" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M352 579l-10-70 14-46-16-60 14-70-12-60 10-74-14-60 8-60"/><path d="M1023 579l9-80-14-60 12-66-13-70 12-80-12-70 7-80"/></g></svg>
+  </div>
+  <div class="chao" style="height:180px"></div>
+  <p class="rodape a fade" style="--d:1.4s;font-size:29px;color:#fff">É o retrato da empresa no nível inicial: com frequência passa do orçamento, perde o prazo e não repete o que deu certo.<sup>7</sup></p>
+  <div class="memo" data-faces="alerta" style="width:200px;right:150px;top:138px;--md:1.2s"></div>
+</section>
+
+<!-- 5 DADOS -->
+<section class="slide" data-ch="1" data-steps="2">
+  <p class="kicker a"><span class="num">01</span>O problema em números</p>
+  <h2 class="a">Experiência não falta. <span class="hl">Falta memória.</span></h2>
+  <div class="cem">
+    <div class="grade" id="cem"></div>
+    <div class="txt a"><b>31</b><span>em cada 100 empresas dizem que praticamente todos os projetos começam bem detalhados<sup>1</sup></span></div>
+  </div>
+  <div class="memo" data-faces="pensa alerta" style="width:170px;right:140px;top:125px;--md:1.2s"></div>
+  <div class="painel" data-s="1" style="top:286px;background:var(--yel);height:310px">
+    <h3>Quanto a obra passa do planejado<sup style="color:#16181D">3</sup></h3>
+    <div class="plan"><span style="position:absolute;left:14px;bottom:-6px;font:600 23px var(--f)">planejado</span></div>
+    <div class="bl"><div><i>Orçamento</i><u style="width:31px"></u><b>+<span data-count="6.5" data-dec="1">0</span>%</b></div></div>
+    <div class="bl" style="margin-top:26px"><div><i>Prazo</i><u style="width:100px"></u><b>+<span data-count="21.3" data-dec="1">0</span>%</b></div></div>
+  </div>
+  <div class="painel ondark" data-s="2" style="top:620px;background:var(--dark);color:#fff;height:300px">
+    <h3 style="margin-bottom:0">De cada 10 blocos, <span style="color:#FFC21A">1 a 3 vão para o lixo</span><sup>4</sup></h3>
+    <svg id="blocos" viewBox="0 0 670 200" style="width:670px;height:200px" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<!-- 6 VÍDEO -->
+<section class="slide vid" data-ch="2" data-video="1">
+  <video src="assets/video.mp4" poster="assets/poster.png" playsinline preload="auto"></video>
+  <div class="hint">Clique para tocar o vídeo</div>
+</section>
+
+<!-- 7 SEGMENTO -->
+<section class="slide ground" data-ch="3" data-steps="1">
+  <p class="kicker a"><span class="num">03</span>Público · segmento de mercado</p>
+  <h2 class="a" style="font-size:76px;max-width:none;white-space:nowrap">Construtoras <span class="hl">pequenas e médias</span></h2>
+  <div class="chao" style="top:800px"></div>
+  <svg class="cena abs" viewBox="0 0 1920 1080" aria-hidden="true">
+    <g class="a grow" style="--d:1.1s" fill="#D9D6CE" stroke="#C2BEB4" stroke-width="5"><rect x="1360" y="330" width="200" height="468"/><rect x="1590" y="400" width="210" height="398"/><path d="M1400 380v380M1440 380v380M1480 380v380M1520 380v380M1640 450v320M1695 450v320M1750 450v320" fill="none" stroke-width="12"/></g>
+    <g class="a grow" style="--d:.4s" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round">
+      <rect x="160" y="630" width="200" height="168" fill="#fff"/><path d="M140 634l120-90 120 90z" fill="#FFC21A"/><rect x="232" y="712" width="56" height="86" fill="#8A5D00"/><rect x="182" y="664" width="46" height="40" fill="#7AA3C2"/><rect x="292" y="664" width="46" height="40" fill="#7AA3C2"/>
+      <rect x="410" y="650" width="220" height="148" fill="#fff"/><rect x="430" y="712" width="110" height="64" fill="#7AA3C2"/><rect x="562" y="700" width="48" height="98" fill="#4D5057"/><path d="M400 650h240l-14 46H414z" fill="#FFC21A"/><path d="M452 650l-4 46M500 650l-2 46M548 650v46M594 650l4 46" fill="none"/>
+    </g>
+    <g class="a grow" style="--d:.75s" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round">
+      <rect x="730" y="430" width="220" height="368" fill="#fff"/><path d="M718 430h244v-22H718z" fill="#FFC21A"/>
+      <g fill="#7AA3C2"><rect x="756" y="462" width="68" height="46"/><rect x="856" y="462" width="68" height="46"/><rect x="756" y="546" width="68" height="46"/><rect x="856" y="546" width="68" height="46"/><rect x="756" y="630" width="68" height="46"/><rect x="856" y="630" width="68" height="46"/></g><path d="M746 516h88M846 516h88M746 600h88M846 600h88M746 684h88M846 684h88" stroke-width="9"/><rect x="810" y="720" width="60" height="78" fill="#8A5D00"/>
+      <g fill="#B8B4AB"><rect x="1000" y="540" width="236" height="18"/><rect x="1000" y="625" width="236" height="18"/><rect x="1000" y="710" width="236" height="18"/></g><g fill="#C9C6BF"><rect x="1012" y="558" width="22" height="240"/><rect x="1106" y="558" width="22" height="240"/><rect x="1200" y="558" width="22" height="240"/></g><path d="M1023 540v-34M1117 540v-34M1211 540v-34" stroke="#8A5D00" stroke-width="8"/><rect x="1038" y="728" width="66" height="70" fill="#E8D9C4"/>
+      <path d="M1282 798V330" stroke="#FFC21A" stroke-width="20"/><path d="M1272 798V330M1292 798V330M1272 380l20 30-20 30 20 30-20 30 20 30-20 30 20 30-20 30 20 30-20 30 20 30-20 30" fill="none" stroke-width="4"/><path d="M1030 352h310v16h-310z" fill="#FFC21A"/><path d="M1282 310l-210 42M1282 310l56 42M1070 368v92" fill="none" stroke-width="4"/><rect x="1048" y="460" width="44" height="26" fill="#D64532"/>
+    </g>
+  </svg>
+  <div class="memo" data-faces="feliz" style="width:170px;left:755px;top:288px;--md:1.7s"></div>
+  <div class="rot a" style="left:140px">Pequena<span>até R$ 25 mi por ano</span></div>
+  <div class="rot a" style="left:730px">Média<span>R$ 25 a 99 mi por ano<sup>1</sup></span></div>
+  <div class="rot off a" style="left:1360px">Grandes<span>fora do foco agora</span></div>
+  <div class="bubble y" data-s="1" style="left:150px;top:364px;max-width:500px;font-size:32px;--tx:30%">Começamos aqui: casas e lojas parecidas entre si <span class="tag" style="vertical-align:3px">hipótese</span></div>
+</section>
+
+<!-- 8 PÚBLICO-ALVO -->
+<section class="slide" data-ch="3" data-steps="1">
+  <div class="paga"></div>
+  <p class="kicker a" style="position:relative;color:var(--dark)"><span class="num">03</span>Público-alvo</p>
+  <h2 class="a" style="position:relative;font-size:96px;margin-bottom:8px">Quem paga</h2>
+  <p class="a" style="position:relative;font-size:38px;font-weight:600">O dono ou diretor</p>
+  <div class="pess a" data-p="roberto" data-faces="calm" style="width:430px;left:220px;top:345px"></div>
+  <h2 class="abs" data-s="1" style="left:800px;top:172px;font-size:96px;margin:0">Quem usa</h2>
+  <p class="abs" data-s="1" style="left:800px;top:280px;font-size:38px;font-weight:600">A equipe da obra e do escritório</p>
+  <div class="fila">
+    <div data-s="1" class="up" style="--sd:.15s"><div class="pess" data-p="eng" data-faces="happy"></div><p>Engenheira de obra</p></div>
+    <div data-s="1" class="up" style="--sd:.3s"><div class="pess" data-p="orc" data-faces="calm"></div><p>Orçamentista</p></div>
+    <div data-s="1" class="up" style="--sd:.45s"><div class="pess" data-p="fin" data-faces="calm"></div><p>Financeiro</p></div>
+    <div data-s="1" class="up" style="--sd:.6s"><div class="pess" data-p="mestre" data-faces="happy"></div><p>Mestre de obras</p></div>
+  </div>
+  <div class="memo" data-s="1" data-faces="wink" style="width:200px;right:130px;top:130px;--sd:.8s"></div>
+</section>
+
+<!-- 9 PERSONA -->
+<section class="slide ground" data-ch="3" data-steps="1">
+  <div class="chao" style="top:900px"></div>
+  <svg class="abs a fade" style="right:20px;bottom:180px;width:520px;opacity:.3" viewBox="0 0 760 640" aria-hidden="true"><g stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"><path d="M600 640V40M600 60H120M600 60l80 60V60" fill="none" stroke="#4D5057" stroke-width="14"/><path d="M200 60v110" stroke="#4D5057" stroke-width="4"/><rect x="180" y="170" width="44" height="30" fill="#FFC21A"/><g fill="#B8B4AB"><rect x="80" y="250" width="440" height="22"/><rect x="80" y="380" width="440" height="22"/><rect x="80" y="510" width="440" height="22"/></g><g fill="#C9C6BF"><rect x="100" y="272" width="30" height="368"/><rect x="285" y="272" width="30" height="368"/><rect x="470" y="272" width="30" height="368"/></g></g></svg>
+  <div class="pess a" data-p="roberto" data-faces="calm worry" style="width:430px;left:170px;top:130px"></div>
+  <div class="abs" style="left:700px;top:110px">
+    <p class="kicker a"><span class="num">03</span>Persona <span class="tag" style="vertical-align:0">ilustrativa</span></p>
+    <h2 class="a" style="font-size:108px;margin-bottom:14px;white-space:nowrap">Roberto Almeida, 48</h2>
+    <p class="a" style="font-size:40px;color:var(--aco);font-weight:500">Sócio de uma construtora média em Salvador</p>
+    <div class="linha a" style="margin-top:44px"><span class="linha" id="casinhas" style="gap:10px"></span>6 obras por ano</div>
+    <div class="fer a" style="margin-top:34px">
+      <span><svg viewBox="0 0 50 50" aria-hidden="true"><g stroke="#0E0F12" stroke-width="3.500"><rect x="5" y="6" width="40" height="38" rx="5" fill="#fff"/><path d="M5 11a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v7H5z" fill="#FFC21A"/><path d="M5 31h40M18 18v26M32 18v26" fill="none"/></g></svg>Planilhas</span>
+      <span><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M5 8h40v28H24L13 45v-9H5z" fill="#FFC21A" stroke="#0E0F12" stroke-width="3.500" stroke-linejoin="round"/><path d="M14 18h22M14 26h14" stroke="#0E0F12" stroke-width="3.500" stroke-linecap="round"/></svg>WhatsApp</span>
+      <span><svg viewBox="0 0 50 50" aria-hidden="true"><g stroke="#0E0F12" stroke-width="3.500" stroke-linejoin="round"><rect x="4" y="7" width="42" height="28" rx="4" fill="#fff"/><path d="M18 44h14M25 35v9" stroke-linecap="round"/><path d="M12 28v-6M20 28V16M28 28v-8M36 28V13" stroke="#E0A300" stroke-width="5"/></g></svg>ERP só no financeiro</span>
+    </div>
+  </div>
+  <div class="memo" data-faces="calm pensa" style="width:170px;left:1630px;top:783px;--md:1.4s"></div>
+  <div class="bubble y esq" data-s="1" style="left:700px;top:632px;max-width:900px;font:700 50px/1.16 var(--fd);letter-spacing:-.02em;padding:34px 44px;--ty:30%">“Toda obra eu descubro no fim que gastei mais do que orcei.”</div>
+</section>
+
+<!-- 10 DORES E GANHOS -->
+<section class="slide dark sono" data-ch="3" data-steps="1">
+  <div class="flood"></div>
+  <div class="pess a" data-p="roberto" data-faces="worry happy" style="width:500px;left:220px;top:270px"></div>
+  <div class="memo" data-faces="pensa feliz" style="width:230px;left:1175px;top:790px;--md:1.4s"></div>
+  <div class="abs" data-out="1" style="inset:0">
+    <p class="kicker a abs" style="left:800px;top:110px"><span class="num">03</span>Persona · dores</p>
+    <h2 class="a abs" style="left:800px;top:170px;white-space:nowrap">O que tira o sono dele</h2>
+    <div class="trio d">
+      <div class="a pop"><svg viewBox="0 0 230 230" aria-hidden="true"><path d="M44 176l44-40 30 20 64-92" fill="none" stroke="#D64532" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M144 58h44v44" fill="none" stroke="#D64532" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 112h150" stroke="#EDEBE6" stroke-width="7" stroke-dasharray="14 14"/></svg>Custo imprevisível</div>
+      <div class="a pop"><svg viewBox="0 0 230 230" aria-hidden="true"><path d="M40 38h84v154H40z" fill="#4D5057" stroke="#EDEBE6" stroke-width="7" stroke-linejoin="round"/><path d="M56 192V56l56-18v172z" fill="#8A5D00" stroke="#EDEBE6" stroke-width="7" stroke-linejoin="round"/><circle cx="98" cy="126" r="6" fill="#EDEBE6"/><circle cx="168" cy="92" r="19" fill="#B97A4E"/><path d="M146 90a22 22 0 0 1 44 0z" fill="#FFC21A"/><path d="M168 114v42M168 156l-16 36M168 156l18 36M168 126l26 18" fill="none" stroke="#EDEBE6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect x="184" y="144" width="28" height="22" rx="4" fill="#F08A24"/></svg>Engenheiro sai e leva o que aprendeu</div>
+      <div class="a pop"><svg viewBox="0 0 230 230" aria-hidden="true"><path d="M62 108v44q53 32 106 0v-44" fill="#4D5057" stroke="#EDEBE6" stroke-width="7" stroke-linejoin="round"/><path d="M28 90l87-38 87 38-87 38z" fill="#FFC21A" stroke="#EDEBE6" stroke-width="7" stroke-linejoin="round"/><path d="M46 46l138 138" stroke="#D64532" stroke-width="13" stroke-linecap="round"/></svg>Equipe sem treinamento</div>
+    </div>
+  </div>
+  <div class="abs" data-s="1" style="inset:0;color:var(--dark);--sd:.3s">
+    <p class="kicker abs" style="left:800px;top:110px;color:var(--dark)"><span class="num" style="background:var(--dark);color:var(--yel)">03</span>Persona · ganhos</p>
+    <h2 class="abs" style="left:800px;top:170px;white-space:nowrap">O que ele quer</h2>
+    <div class="trio g">
+      <div><svg viewBox="0 0 230 230" aria-hidden="true"><path d="M115 34l66 24v52q0 58-66 86-66-28-66-86V58z" fill="#FFC21A" stroke="#0E0F12" stroke-width="7" stroke-linejoin="round"/><path d="M82 114l24 24 44-50" fill="none" stroke="#0E0F12" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>Orçar com segurança</div>
+      <div><svg viewBox="0 0 230 230" aria-hidden="true"><g stroke="#0E0F12" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M50 112l65-56 65 56v76H50z" fill="#FFC21A"/><path d="M96 188v-48h38v48" fill="#8A5D00"/><circle cx="172" cy="66" r="34" fill="#fff"/><path d="M172 48v20l14 8" fill="none"/></g></svg>Entregar no prazo</div>
+      <div><svg viewBox="0 0 230 230" aria-hidden="true"><g stroke="#0E0F12" stroke-width="7" stroke-linejoin="round"><path d="M34 188v-34h38v34zM76 188v-66h38v66zM118 188V90h38v98zM160 188V50h38v138z" fill="#FFC21A"/></g></svg>Mais tempo para crescer</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ANTES E DEPOIS -->
+<section class="slide ground" data-ch="4" data-steps="1">
+  <div class="meio" style="left:0;background:#D3CFC6">
+    <h2 class="a">Sem a memorIA</h2>
+    <p class="fr a">O mesmo erro volta em toda obra.</p>
+    <div class="pess a" data-p="roberto" data-faces="sad" style="width:300px;left:90px;top:290px"></div>
+    <svg class="casas" style="top:500px" viewBox="0 0 510 330" aria-hidden="true" id="sem"></svg>
+  </div>
+  <div class="meio up" data-s="1" style="left:960px;background:var(--yel)">
+    <h2>Com a memorIA</h2>
+    <p class="fr">A lição chega antes do erro.</p>
+    <div class="pess" data-p="roberto" data-faces="happy" style="width:300px;left:90px;top:290px"></div>
+    <svg class="casas" style="top:500px" viewBox="0 0 510 330" aria-hidden="true" id="com"></svg>
+    <div class="memo" data-faces="festa" style="width:170px;left:745px;top:330px"></div>
+  </div>
+  <div class="chao" style="top:830px"></div>
+  <p class="kicker a abs" style="left:100px;top:100px;margin:0"><span class="num">04</span>Antes e depois</p>
+</section>
+
+<!-- 12 NOSSO DIFERENCIAL -->
+<section class="slide dark" data-ch="4" data-steps="1">
+  <p class="kicker a"><span class="num">04</span>Nosso diferencial</p>
+  <h2 class="a" style="max-width:800px;font-size:80px">A construtora<br><span class="hl">sobe de nível</span><br>a cada obra</h2>
+  <div class="deg a" style="--d:0.40s;--t:0s;left:140px;top:700px;height:220px"><b>1</b><strong>Inicial</strong><span>Tudo depende das pessoas</span></div><div class="deg a" style="--d:0.52s;--t:0.88s;left:468px;top:610px;height:310px"><b>2</b><strong>Gerenciado</strong><span>Vê o desvio todo mês</span></div><div class="deg a" style="--d:0.64s;--t:1.98s;left:796px;top:520px;height:400px"><b>3</b><strong>Padronizado</strong><span>Orça com o histórico</span></div><div class="deg a" style="--d:0.76s;--t:3.08s;left:1124px;top:430px;height:490px"><b>4</b><strong>Medido</strong><span>Decide por números</span></div><div class="deg a" style="--d:0.88s;--t:4.18s;left:1452px;top:340px;height:580px"><b>5</b><strong>Otimizado</strong><span>Prevê e melhora sempre</span></div>
+  <div class="memo" data-faces="feliz festa" style="width:146px;left:1462px;top:238px;--md:1.2s"></div>
+  <div class="sobe"><div class="pess a" data-p="roberto" data-faces="worry happy" style="width:150px;left:290px;top:433px"></div></div>
+  <p class="rodape a fade" style="--d:1.3s">Inspirado no MPS.BR<sup>5</sup>. Em software, quanto mais alto o nível, melhor o desempenho.<sup>6</sup> Os 5 níveis são próprios da memorIA.</p>
+</section>
+
+<!-- 13 PBQP-H -->
+<section class="slide" data-ch="4" data-steps="1">
+  <p class="kicker a"><span class="num">04</span>Nosso diferencial</p>
+  <h2 class="a">E o PBQP-H? <span class="hl">É complementar.</span></h2>
+  <div class="comp a" style="left:140px;background:#fff"><h3>PBQP-H<sup>8</sup></h3><svg viewBox="0 0 700 260" aria-hidden="true"><path d="M0 150H350V40H700V260H0z" fill="#16181D"/><path d="M252 142q77 -136 175 -110" fill="none" stroke="#D64532" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/><text x="175" y="208" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="48" fill="#FFC21A">B</text><text x="525" y="98" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="48" fill="#FFC21A">A</text></svg><ul><li>Certifica o sistema de qualidade</li><li>2 níveis, com auditoria todo ano</li></ul></div>
+  <div class="comp" data-s="1" style="left:980px;background:var(--yel)"><h3>memorIA</h3><svg viewBox="0 0 700 260" aria-hidden="true"><path d="M0 216H140V172H280V128H420V84H560V40H700V260H0z" fill="#16181D"/><path d="M101 208q31 -70 70 -44" fill="none" stroke="#D64532" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/><path d="M241 164q31 -70 70 -44" fill="none" stroke="#D64532" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/><path d="M381 120q31 -70 70 -44" fill="none" stroke="#D64532" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/><path d="M521 76q31 -70 70 -44" fill="none" stroke="#D64532" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/><text x="70" y="250" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="34" fill="#FFC21A">1</text><text x="210" y="210" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="34" fill="#FFC21A">2</text><text x="350" y="166" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="34" fill="#FFC21A">3</text><text x="490" y="122" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="34" fill="#FFC21A">4</text><text x="630" y="78" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="34" fill="#FFC21A">5</text></svg><ul><li>Desenvolve a gestão no dia a dia</li><li>5 degraus menores, obra após obra</li></ul></div>
+  <p class="abs" data-s="1" style="left:140px;top:884px;width:1640px;text-align:center;font-size:32px;font-weight:600;--sd:.4s">Subir os degraus menores pode preparar a construtora para a certificação. <span class="tag">hipótese</span></p>
+  <div class="memo" data-faces="pensa feliz" style="width:170px;right:140px;top:118px;--md:1.2s"></div>
+</section>
+
+<!-- 14 PROPOSTA DE VALOR -->
+<section class="slide dark" data-ch="4" data-steps="4">
+  <p class="kicker a"><span class="num">04</span>Proposta de valor</p>
+  <p class="vp-statement a">A memorIA transforma cada obra concluída em <span class="hl" style="--hd:1s">conhecimento para a próxima</span> e mostra o próximo degrau da gestão.</p>
+  <div class="vp">
+    <div data-s="1"><svg viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="#FFC21A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 44V18l18-8 18 8v26"/><path d="M22 44V30h12v14"/></svg><b>Aprende com a própria empresa</b><p>Ao orçar uma obra nova, mostra obras parecidas, onde estouraram e por quê.</p></div>
+    <div data-s="2"><svg viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="#FFC21A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 46h10V36h10V26h10V16h10"/></svg><b>Maturidade em 5 níveis</b><p>Diagnóstico e trilha de melhoria com passos pequenos e claros.</p><small>Planejamento maduro, custo previsível (CBIC, p. 25)</small></div>
+    <div data-s="3"><svg viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="#FFC21A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h36v22H24l-10 8v-8h-4z"/><path d="M20 25h16"/></svg><b>O Memo organiza</b><p>Importa planilhas e conversas e responde perguntas sobre as obras. Funciona com o que a empresa já usa.</p><small>83% das barreiras de adoção do BIM são pessoas (CBIC, p. 44)</small></div>
+    <div data-s="4"><svg viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="#FFC21A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="18"/><path d="M28 16v24M34 21h-9a4 4 0 0 0 0 7h6a4 4 0 0 1 0 7h-9"/></svg><b>Feito para PME</b><p>Começa pelos custos, a prioridade nº 1, com preço e linguagem de PME.</p><small>74% priorizam custos (Falconi, p. 8)</small></div>
+  </div>
+  <div class="memo" data-faces="festa" style="width:250px;right:100px;top:90px;--md:1.3s"></div>
+  <div class="bubble up" style="right:80px;top:330px;font-size:26px;max-width:400px;--tx:70%;--bd:1.9s">Você já passou por isso. Eu lembro por você.</div>
+</section>
+
+<!-- 15 TELA: DURANTE -->
+<section class="slide dark tela" data-ch="4" data-steps="1">
+  <p class="kicker a"><span class="num">04</span>O produto na prática</p>
+  <div class="trilha a fade"><span class="at">Durante</span><span>No fim</span><span>Na próxima</span><span>Nível</span></div>
+  <h2 class="a">A obra estourou. O Memo mostra por quê.</h2>
+  <div class="note a"><div class="scr">
+    <div class="top"><span data-sym></span>Obras › Residencial Jardim</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><h3>Por que esta obra<br>está mais cara?</h3><div style="background:var(--dark);color:#fff;border-radius:16px;padding:14px 28px;font-size:22px">Acima do orçado<b style="display:block;font:700 52px/1.1 var(--fd);color:var(--yel)">R$ <span data-count="38">0</span> mil</b></div></div>
+    <div class="bx" style="padding:10px 28px 24px">
+      <div class="etapa"><span>Estrutura</span><div><i style="width:68%;background:var(--yel);--d:.9s"></i></div><b>R$ 26 mil</b></div>
+      <div class="etapa"><span>Esquadrias</span><div><i style="width:21%;--d:1.1s"></i></div><b>R$ 8 mil</b></div>
+      <div class="etapa"><span>Fundação</span><div><i style="width:11%;--d:1.3s"></i></div><b>R$ 4 mil</b></div>
+    </div>
+    <div class="fala" data-s="1" style="margin-top:20px"><span data-mini></span><div><small>Memo · causa principal</small><b>Foi o preço do aço, não a quantidade.</b></div></div>
+  </div></div>
+  <div class="memo" data-faces="pensa alerta" style="width:270px;left:190px;top:690px;--md:1s"></div>
+  <p class="ilus">Tela ilustrativa, com dados fictícios</p>
+</section>
+
+<!-- 16 TELA: NO FIM -->
+<section class="slide dark tela" data-ch="4" data-steps="1">
+  <p class="kicker a"><span class="num">04</span>O produto na prática</p>
+  <div class="trilha a fade"><span class="ok">Durante</span><span class="at">No fim</span><span>Na próxima</span><span>Nível</span></div>
+  <h2 class="a">A equipe conta por áudio. O Memo organiza.</h2>
+  <div class="note a"><div class="scr">
+    <div class="top"><span data-sym></span>Residencial Jardim › Lição aprendida</div>
+    <div class="fala"><svg viewBox="0 0 80 80" style="width:80px" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#FFC21A"/><rect x="31" y="16" width="18" height="30" rx="9" fill="#16181D"/><path d="M22 38a18 18 0 0 0 36 0M40 56v9" fill="none" stroke="#16181D" stroke-width="5" stroke-linecap="round"/></svg><div class="onda" id="onda"></div><b>0:42</b></div>
+    <p style="font:italic 500 29px/1.35 var(--f);margin:22px 6px" class="a">“O aço subiu bem na hora da estrutura, a gente não tinha fechado preço antes…”</p>
+    <div class="bx up" data-s="1" style="padding:12px 30px 10px">
+      <div class="campo"><span>Problema</span>Aço acima do orçado</div>
+      <div class="campo"><span>Causa</span>Preço não negociado antes da etapa</div>
+      <div class="campo"><span>Impacto</span>R$ 26 mil</div>
+      <div class="campo" style="background:var(--yel);margin:0 -30px -10px;padding:18px 30px;border:0;border-radius:0 0 16px 16px"><span style="color:var(--dark)">Próxima vez</span>Fechar o preço antes da estrutura</div>
+    </div>
+  </div></div>
+  <div class="memo" data-faces="calm feliz" style="width:270px;left:190px;top:690px;--md:1s"></div>
+  <p class="ilus">Tela ilustrativa, com dados fictícios</p>
+</section>
+
+<!-- 17 TELA: NA PRÓXIMA -->
+<section class="slide dark tela" data-ch="4" data-steps="2">
+  <p class="kicker a"><span class="num">04</span>O produto na prática</p>
+  <div class="trilha a fade"><span class="ok">Durante</span><span class="ok">No fim</span><span class="at">Na próxima</span><span>Nível</span></div>
+  <h2 class="a">Na obra nova, ele avisa antes do erro.</h2>
+  <div class="note a"><div class="scr">
+    <div class="top"><span data-sym></span>Nova obra › Residencial Ipê</div>
+    <h3>3 obras parecidas encontradas</h3>
+    <div class="obr">
+      <div class="bx a pop alvo"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 30L30 10l22 20v24H8z" fill="#FFC21A" stroke="#0E0F12" stroke-width="4" stroke-linejoin="round"/></svg>Residencial Jardim</div>
+      <div class="bx a pop"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 30L30 10l22 20v24H8z" fill="#C9C6BF" stroke="#0E0F12" stroke-width="4" stroke-linejoin="round"/></svg>Residencial Aurora</div>
+      <div class="bx a pop"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 30L30 10l22 20v24H8z" fill="#C9C6BF" stroke="#0E0F12" stroke-width="4" stroke-linejoin="round"/></svg>Casa Lagoa</div>
+    </div>
+    <div class="fala" data-s="1" style="margin-top:20px;padding:20px 30px;align-items:flex-start"><span data-mini></span><div><small>Memo · aviso antes de começar</small><b>Na Residencial Jardim, o aço estourou R$ 26 mil. Feche o preço antes da estrutura.</b><br><span class="btn" style="position:relative"><span data-out="2">Aplicar a lição</span><span data-s="2" style="position:absolute;inset:0;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;--sd:1.05s">Aplicada ✓</span></span></div></div>
+    <svg class="cursor" data-s="2" style="left:360px;top:585px" viewBox="0 0 46 60" aria-hidden="true"><path d="M4 4v44l12-11 8 18 9-4-8-18h16z" fill="#fff" stroke="#0E0F12" stroke-width="4" stroke-linejoin="round"/></svg>
+  </div></div>
+  <div class="memo" data-faces="feliz alerta festa" style="width:270px;left:190px;top:690px;--md:1s"></div>
+  <p class="ilus">Tela ilustrativa, com dados fictícios</p>
+</section>
+
+<!-- 18 TELA: NÍVEL -->
+<section class="slide dark tela" data-ch="4" data-steps="2">
+  <p class="kicker a"><span class="num">04</span>O produto na prática</p>
+  <div class="trilha a fade"><span class="ok">Durante</span><span class="ok">No fim</span><span class="ok">Na próxima</span><span class="at">Nível</span></div>
+  <h2 class="a">Cada lição aplicada conta para subir.</h2>
+  <div class="note a"><div class="scr">
+    <div class="top"><span data-sym></span>Minha construtora › Nível de gestão</div>
+    <div class="nh"><h3 data-out="2">Nível 2 · Gerenciado</h3><h3 data-s="2" style="--sd:.7s">Nível 3 · Padronizado</h3></div>
+    <div class="nbs a fade"><div class="nb on" style="height:62px"><b>1</b><span>Inicial</span></div><div class="nb on" style="height:96px"><b>2</b><span>Gerenciado</span></div><div class="nb vai" style="height:130px"><b>3</b><span>Padronizado</span></div><div class="nb" style="height:164px"><b>4</b><span>Medido</span></div><div class="nb" style="height:198px"><b>5</b><span>Otimizado</span></div></div>
+    <div class="bx up" data-s="1" style="margin-top:22px;padding:18px 28px"><small>Para chegar ao nível 3</small>
+      <div class="tk"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="#FFC21A" stroke="#0E0F12" stroke-width="4"/><path d="M11 20l7 7 12-14" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Registrar a lição de toda obra</div>
+      <div class="tk"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="#FFC21A" stroke="#0E0F12" stroke-width="4"/><path d="M11 20l7 7 12-14" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Orçar obra nova com o histórico</div>
+      <div class="tk"><span class="cx"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="#fff" stroke="#8E9198" stroke-width="4"/></svg><span data-s="2"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="#FFC21A" stroke="#0E0F12" stroke-width="4"/><path d="M11 20l7 7 12-14" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>Comparar previsto e real em toda etapa</div></div>
+  </div></div>
+  <div class="memo" data-faces="calm pensa festa" style="width:270px;left:190px;top:690px;--md:1s"></div>
+  <div class="bubble y" data-s="2" style="left:190px;top:596px;--sd:1s">Subimos de nível!</div>
+  <p class="ilus">Tela ilustrativa, com dados fictícios</p>
+</section>
+
+<!-- 19 USO DE IA -->
+<section class="slide" data-ch="5">
+  <p class="kicker a"><span class="num">05</span>Transparência</p>
+  <h2 class="a" style="margin-bottom:18px">Declaração do uso de IA</h2>
+  <p class="a" style="font-size:36px;color:var(--aco);margin-bottom:40px">Usei o <b style="color:var(--dark)">Claude, da Anthropic</b>, pelo app Claude Code, para:</p>
+  <div class="ia4">
+    <div class="a pop"><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#0E0F12" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M30 20h88l30 30v130H30z" fill="#EDEBE6"/><path d="M52 66h60M52 92h40M52 118h30" fill="none"/><circle cx="128" cy="116" r="36" fill="#FFC21A"/><path d="M154 144l32 34" stroke-width="15"/></g></svg><b>Pesquisa</b>Achar e resumir as fontes</div>
+    <div class="a pop"><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#0E0F12" stroke-width="7" stroke-linejoin="round"><rect x="12" y="24" width="176" height="152" rx="12" fill="#EDEBE6"/><path d="M76 24v152M76 100h112" fill="none"/><rect x="26" y="42" width="36" height="36" fill="#FFC21A"/><rect x="92" y="44" width="36" height="36" fill="#FFC21A"/><rect x="138" y="44" width="36" height="36" fill="#fff"/><rect x="92" y="120" width="36" height="36" fill="#fff"/></g></svg><b>Canvas</b>Organizar as ideias</div>
+    <div class="a pop"><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#0E0F12" stroke-width="7" stroke-linejoin="round"><rect x="10" y="34" width="180" height="132" rx="14" fill="#16181D"/><path d="M56 122c0-34 20-48 44-48s44 14 44 48z" fill="#FFC21A"/><rect x="44" y="118" width="112" height="16" rx="8" fill="#E0A300"/></g><path d="M28 152h144" stroke="#4D5057" stroke-width="7" stroke-linecap="round"/><path d="M28 152h56" stroke="#FFC21A" stroke-width="7" stroke-linecap="round"/></svg><b>Marca e vídeo</b>Criar o Memo e a animação</div>
+    <div class="a pop"><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#0E0F12" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M100 140v40M66 184h68" fill="none"/><rect x="14" y="20" width="172" height="120" rx="10" fill="#EDEBE6"/><path d="M36 112V84h24v28zM74 112V64h24v48zM112 112V46h24v66z" fill="#FFC21A"/></g></svg><b>Slides</b>Redigir e montar este pitch</div>
+  </div>
+  <div class="rev a"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#16181D"/><path d="M16 29l9 9 16-19" fill="none" stroke="#FFC21A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Revisão e decisões finais: Matheus Ryan</div>
+  <div class="memo" data-faces="calm" style="width:210px;right:150px;top:120px;--md:1.2s"></div>
+</section>
+
+<!-- 20 FONTES -->
+<section class="slide" data-ch="6">
+  <p class="kicker a">Referências</p>
+  <h2 class="a" style="margin-bottom:22px">Fontes</h2>
+  <div class="font">
+    <i class="a pop">1</i><div class="a"><b>CBIC/COIC. Maturidade Gerencial e Técnica (2024)</b>187 empresas de obras industriais e corporativas. P. 10, 21, 25, 31 e 44.</div>
+    <i class="a pop">2</i><div class="a"><b>Termômetro Falconi da Construção Civil (2025)</b>Falconi e Ecossistema Sienge, 120 líderes do setor. P. 8, 11 e 13.</div>
+    <i class="a pop">3</i><div class="a"><b>Costa et al. Atrasos e custos extras na construção civil (2025)</b>Revista Produção Online, v. 25, n. 4. 100 construtoras, porte não informado. DOI 10.14488/1676-1901.v25i4.5432</div>
+    <i class="a pop">4</i><div class="a"><b>SEMIL-SP. Resíduos de construção e demolição</b>Os 10% a 30% de material descartado são citados a partir do Movimento Circular.</div>
+    <i class="a pop">5</i><div class="a"><b>Softex. MPS.BR, Guia Geral MPS de Software (2024)</b>Modelo oficial, com 7 níveis de maturidade, do G ao A. P. 4 e 10.</div>
+    <i class="a pop">6</i><div class="a"><b>Travassos e Kalinowski. iMPS 2012 (Softex e COPPE/UFRJ)</b>Desempenho de 132 empresas de software no MPS.BR, por nível. P. 22, 23 e 34.</div>
+    <i class="a pop">7</i><div class="a"><b>SEI. CMMI para Desenvolvimento, versão 1.2</b>Modelo com o qual o MPS.BR é compatível. Descrição do nível inicial: p. 38.</div>
+    <i class="a pop">8</i><div class="a"><b>Regimento Geral do SiAC, PBQP-H (2021)</b>Portarias 75 e 577 de 2021, governo federal. Certificação nos níveis B e A.</div>
+  </div>
+  <div class="memo" data-faces="wink" style="width:220px;right:150px;top:130px;--md:1s"></div>
+</section>
+
+<!-- 21 EQUIPE -->
+<section class="slide dark team" data-ch="6">
+  <p class="kicker a"><span class="num">06</span>Equipe</p>
+  <div class="member a left"><div class="avatar">MR</div><div><h3>Matheus Ryan</h3><p>Ideia, pesquisa, produto e apresentação</p></div></div>
+  <p class="thanks a pop">Obrigado.</p>
+  <p class="meta a fade">Ideação e Criatividade · Prof.ª Talita de Oliveira Costa Silva · SENAI CIMATEC</p>
+  <div class="memo" data-faces="feliz" style="width:440px;right:220px;top:380px;--md:1.2s"></div>
+  <div class="bubble y" style="right:280px;top:250px;--bd:1.9s">A obra termina.<br>O conhecimento fica.</div>
+  <div class="stripe"></div>
+</section>
+
+<div id="faixa"></div>
+</div>
+<div class="nav" id="prev" title="Anterior"></div>
+<div class="nav" id="next" title="Próximo"></div>
+<div id="hud"><div id="prog"></div></div>
+
+<script>
+{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const K='#0E0F12';
+const LN=`fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`;
+
+// ---------- Memo
+const eye=(x,y)=>`<g class="eye"><ellipse cx="${x}" cy="${y}" rx="7" ry="10" fill="${K}"/><circle cx="${x+2.5}" cy="${y-4}" r="2.6" fill="#fff"/></g>`;
+const ck='<ellipse cx="50" cy="86" rx="9" ry="5" fill="#F08A24" opacity=".5"/><ellipse cx="150" cy="86" rx="9" ry="5" fill="#F08A24" opacity=".5"/>';
+const FACES={
+ calm:`<path d="M58 56q12-7 24 0M118 56q12-7 24 0" ${LN}/>${eye(70,70)}${eye(130,70)}${ck}<path d="M86 84q14 10 28 0" ${LN}/>`,
+ feliz:`<path d="M58 53q12-8 24 0M118 53q12-8 24 0" ${LN}/>${eye(70,68)}${eye(130,68)}${ck}<path d="M82 82q18 14 36 0" ${LN}/>`,
+ pensa:`<path d="M60 55q12-4 22 0M120 50q12-6 22 2" ${LN}/>${eye(74,64)}${eye(134,64)}${ck}<path d="M88 86h22" ${LN}/><g class="dots" fill="#8E9198"><circle cx="160" cy="14" r="5"/><circle cx="176" cy="10" r="5"/><circle cx="192" cy="6" r="5"/></g>`,
+ alerta:`<path d="M56 50l26-6M144 50l-26-6" ${LN}/><circle cx="70" cy="70" r="10" fill="${K}"/><circle cx="130" cy="70" r="10" fill="${K}"/><circle cx="73" cy="66" r="3" fill="#fff"/><circle cx="133" cy="66" r="3" fill="#fff"/><ellipse cx="100" cy="88" rx="7" ry="6" fill="${K}"/><path d="M184 8v24" stroke="#E0A300" stroke-width="7" stroke-linecap="round"/><circle cx="184" cy="44" r="4.5" fill="#E0A300"/>`,
+ festa:`<path d="M60 70q10-12 20 0M120 70q10-12 20 0" ${LN}/>${ck}<path d="M80 80h40q-4 18-20 18t-20-18z" fill="${K}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`,
+ wink:`<path d="M58 56q12-7 24 0M118 54q12-7 24 0" ${LN}/>${eye(70,68)}<path d="M120 70q10 6 20 0" ${LN}/>${ck}<path d="M84 84q18 10 32-2" ${LN}/>`
+};
+const memoSVG=sh=>`<svg viewBox="0 0 200 150" aria-hidden="true"><g class="body">${sh?'<ellipse cx="100" cy="138" rx="80" ry="8" fill="#000" opacity=".25"/>':''}<path d="M26 100C26 42 60 18 100 18s74 24 74 82z" fill="#FFC21A" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M90 19c2 21 2 51 0 81M110 19c-2 21-2 51 0 81" fill="none" stroke="#E0A300" stroke-width="5"/><path d="M40 46c8-12 20-18 30-20" fill="none" stroke="#FFE07A" stroke-width="6" stroke-linecap="round"/><g class="face"></g><rect x="8" y="96" width="184" height="22" rx="11" fill="#E0A300" stroke="${K}" stroke-width="5"/></g></svg>`;
+$$('.memo').forEach(m=>m.innerHTML=memoSVG(1));
+$$('[data-mini]').forEach(m=>{m.innerHTML=memoSVG(0);$('.face',m).innerHTML=FACES.alerta;m.style.cssText='width:110px;flex:none'});
+
+// ---------- Pessoas (mesmo traço do Roberto do vídeo)
+const st=`stroke="${K}" stroke-width="5" stroke-linejoin="round"`;
+const PF={
+ calm:`<path d="M116 158q11-6 22 0M162 158q11-6 22 0" ${LN}/><ellipse class="eye" cx="128" cy="176" rx="6" ry="8"/><ellipse class="eye" cx="172" cy="176" rx="6" ry="8"/><path d="M138 212q12 7 24 0" ${LN}/>`,
+ worry:`<path d="M114 164l24-10M186 164l-24-10" ${LN}/><ellipse class="eye" cx="128" cy="178" rx="7" ry="9"/><ellipse class="eye" cx="172" cy="178" rx="7" ry="9"/><path d="M138 220q12-8 24 0" ${LN}/><path d="M212 130q6 12 0 18-6-6 0-18z" fill="#7aa3c2" stroke="${K}" stroke-width="3"/>`,
+ sad:`<path d="M116 160l22-6M184 160l-22-6M120 180q8 5 16 0M164 180q8 5 16 0M134 222q16-12 32 0" ${LN}/>`,
+ happy:`<path d="M116 154q11-8 22 0M162 154q11-8 22 0M119 180q9-10 18 0M163 180q9-10 18 0" ${LN}/><path d="M130 206q20 22 40 0z" fill="${K}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><g fill="#D86A3A" opacity=".45"><ellipse cx="112" cy="198" rx="9" ry="5"/><ellipse cx="188" cy="198" rx="9" ry="5"/></g>`
+};
+const GENTE={
+ roberto:{pele:'#B97A4E',camisa:'#8C95A3',calca:'#2E3440',colete:1,capa:'#F7F5F0',faixa:'#FFC21A',lado:'#6E6E6E',bigode:'#3B3B3B'},
+ eng:{pele:'#8D5A3A',camisa:'#4D5057',calca:'#2E3440',colete:1,capa:'#F7F5F0',longo:'#2A1B14'},
+ orc:{pele:'#E3B08A',camisa:'#FFC21A',calca:'#4D5057',longo:'#6B3A1E',topo:'#6B3A1E',oculos:1},
+ fin:{pele:'#6E4329',camisa:'#FFFFFF',calca:'#16181D',topo:'#17120F',gravata:'#D64532'},
+ mestre:{pele:'#C98E63',camisa:'#5B7C99',calca:'#6B4527',colete:1,capa:'#FFC21A',barba:'#4A3424',lado:'#4A3424'}
+};
+function pessoa(n){const p=GENTE[n];
+ const braco=(d,x)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="36" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${p.camisa}" stroke-width="25" stroke-linecap="round"/><circle cx="${x}" cy="378" r="15" fill="${p.pele}" ${st}/>`;
+ return `<svg viewBox="0 0 300 560" aria-hidden="true"><ellipse cx="150" cy="540" rx="112" ry="12" opacity=".18"/><g class="corpo">
+ ${p.longo?`<path d="M84 160Q80 88 150 86t66 74l8 96q-14 12-30 4H106q-16 8-30-4z" fill="${p.longo}" ${st}/>`:''}
+ <path d="M112 384l-6 136h36l8-116 8 116h36l-6-136z" fill="${p.calca}" ${st}/><path d="M100 514h46v20H88q0-20 12-20zM154 514h46q12 0 12 20h-58z" fill="#3A2A1E" ${st}/>
+ ${braco('M98 254Q76 312 84 370',84)}<path d="M96 244q54-20 108 0l-8 152h-92z" fill="${p.camisa}" ${st}/>
+ ${p.gravata?`<path d="M142 240h16l-4 14 10 70-14 18-14-18 10-70z" fill="${p.gravata}" ${st}/>`:''}
+ ${p.colete?`<path d="M100 254q16-14 32-18l8 160h-36zM200 254q-16-14-32-18l-8 160h36z" fill="#F08A24" ${st}/><path d="M105 336h33M162 336h33" stroke="#EDEBE6" stroke-width="10"/>`:''}
+ ${braco('M202 254q22 58 14 116',216)}
+ <rect x="134" y="214" width="32" height="30" fill="${p.pele}" ${st}/><circle cx="88" cy="176" r="12" fill="${p.pele}" ${st}/><circle cx="212" cy="176" r="12" fill="${p.pele}" ${st}/><ellipse cx="150" cy="170" rx="62" ry="66" fill="${p.pele}" ${st}/>
+ ${p.lado?`<path d="M92 150q-2 22 4 36M208 150q2 22-4 36" stroke="${p.lado}" stroke-width="9" stroke-linecap="round" fill="none"/>`:''}
+ ${p.barba?`<path d="M91 184q4 52 59 54 55-2 59-54-14 14-30 12-29-8-58 0-16 2-30-12z" fill="${p.barba}" ${st}/><path d="M136 212h28" stroke="#EDEBE6" stroke-width="6" stroke-linecap="round"/>`:''}
+ <g class="face"></g>
+ ${p.bigode?`<path d="M126 200q24-12 48 0-6 10-24 6-18 4-24-6z" fill="${p.bigode}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`:''}
+ ${p.oculos?`<g fill="#fff" fill-opacity=".35" stroke="${K}" stroke-width="5"><circle cx="127" cy="177" r="19"/><circle cx="173" cy="177" r="19"/></g><path d="M146 175h8" stroke="${K}" stroke-width="5"/>`:''}
+ ${p.topo?`<path d="M88 158Q82 92 150 90t62 68q-6-26-26-34-44 14-74-2-18 10-24 36z" fill="${p.topo}" ${st}/>`:''}
+ ${p.capa?`<path d="M84 144q2-62 66-64 64 2 66 64z" fill="${p.capa}" ${st}/>${p.faixa?`<path d="M140 82h20v60h-20z" fill="${p.faixa}" stroke="${K}" stroke-width="4"/>`:`<path d="M140 82v58M160 82v58" stroke="${K}" stroke-width="4" opacity=".3"/>`}<rect x="70" y="138" width="160" height="18" rx="9" fill="${p.capa}" ${st}/>`:''}
+ </g></svg>`}
+$$('.pess').forEach(e=>e.innerHTML=pessoa(e.dataset.p));
+function rosto(e,k){const l=e.dataset.faces.split(' '),n=l[Math.min(k,l.length-1)];if(e.dataset.f===n)return;e.dataset.f=n;
+ let h=(e.dataset.p?PF:FACES)[n];if(e.dataset.p==='mestre')h=h.replace(/<path d="M138 212q12 7 24 0"[^>]*>/,'').replace('M130 206q20 22 40 0z','M132 208q18 14 36 0z');$('.face',e).innerHTML=h}
+
+// ---------- marcas fixas
+const SYM='<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="26" fill="#FFC21A"/><path d="M26 88V68a10 10 0 0 1 20 0v20M50 88V52a10 10 0 0 1 20 0v36M74 88V36a10 10 0 0 1 20 0v52" fill="none" stroke="#16181D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$$('[data-sym]').forEach(e=>e.outerHTML=SYM);
+const S=$$('.slide');
+S.forEach((s,k)=>{
+ const add=(c,h)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;s.appendChild(d)};
+ add('senai','<img src="assets/senai-cimatec.png" alt="SENAI CIMATEC">');
+ if(!s.dataset.video&&!s.classList.contains('cover')&&!s.classList.contains('team'))add('mark',SYM+'<span>memor<span class="ia">IA</span></span>');
+ if(k&&!s.dataset.video)add('pg',String(k+1).padStart(2,'0')+' / '+S.length);
+ $$('.a',s).forEach((e,j)=>{if(!e.style.getPropertyValue('--d'))e.style.setProperty('--d',Math.min(.3+j*.09,1.5).toFixed(2)+'s')});
+});
+
+// ---------- índice: estrada com paradas
+{const P=['Problema','Vídeo','Público','Proposta de valor','Uso de IA','Equipe'],X=i=>200+i*280,Y=i=>i%2?740:540;
+ let d=`M-60 740C60 740 80 540 200 540`;for(let i=1;i<6;i++)d+=`C${X(i)-140} ${Y(i-1)} ${X(i)-140} ${Y(i)} ${X(i)} ${Y(i)}`;d+='C1740 740 1760 620 2000 620';
+ $('#road').innerHTML=`<path class="leito" d="${d}" fill="none" stroke="#16181D" stroke-width="84"/><path class="leito" d="${d}" fill="none" stroke="#33363E" stroke-width="72"/><path class="a fade" style="--d:2.2s" d="${d}" fill="none" stroke="#FFC21A" stroke-width="6" stroke-dasharray="34 28"/>`;
+ $('#stops').innerHTML=P.map((t,i)=>`<div class="stop ${i%2?'baixo':'cima'}" style="left:${X(i)}px;${i%2?`top:${Y(i)-44}px`:`bottom:${1080-Y(i)-44}px`};--d:${(.75+i*.36).toFixed(2)}s"><i>${i+1}</i><span>${t}</span></div>`).join('');
+ $('.memo.road').style.offsetPath=`path("${d}")`}
+
+// ---------- dados
+const CAP='<svg viewBox="0 0 80 52" aria-hidden="true"><path class="c" d="M12 38C12 16 24 6 40 6s28 10 28 32z" stroke="#0E0F12" stroke-width="3.500"/><rect class="c" x="3" y="36" width="74" height="10" rx="5" stroke="#0E0F12" stroke-width="3.500"/></svg>';
+$('#cem').innerHTML=Array.from({length:100},(_,i)=>i<31?CAP.replace('<svg','<svg class="ac" style="--d:'+(.9+i*.035).toFixed(2)+'s"'):CAP).join('');
+{const b=(x,y,f,o='')=>`<rect x="${x}" y="${y}" width="62" height="34" rx="4" fill="${f}" stroke="#EDEBE6" stroke-width="4" ${o}/>`;let h='';
+ for(let i=0;i<7;i++)h+=b(10+(i%4)*66+(i>3?33:0),i>3?118:156,'#8E9198');
+ h+=`<g class="tj" style="--d:.5s">${b(440,96,'#D64532','transform="rotate(-8 471 113)"')}</g><g class="tj" style="--d:.8s">${b(508,92,'#D64532','transform="rotate(7 539 109)" stroke-dasharray="9 7" fill-opacity=".45"')}</g><g class="tj" style="--d:1.1s">${b(474,58,'#D64532','transform="rotate(-3 505 75)" stroke-dasharray="9 7" fill-opacity=".45"')}</g>`;
+ h+=`<path d="M396 118h220l-24 74H420z" fill="#FFC21A" stroke="#EDEBE6" stroke-width="5" stroke-linejoin="round"/><path d="M386 118h240" stroke="#EDEBE6" stroke-width="9" stroke-linecap="round"/>`;
+ $('#blocos').innerHTML=h}
+
+// ---------- persona, antes e depois, áudio
+$('#casinhas').innerHTML='<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 30L30 10l22 20v24H8z" fill="#FFC21A" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/></svg>'.repeat(6);
+const casa=(x,y,n,r,c)=>`<g transform="translate(${x} ${y})"><path d="M8 62L75 8l67 54v88H8z" fill="${c}" ${st}/><path d="M60 150v-46h30v46z" fill="#8A5D00" ${st}/>${r?`<path d="M${r>1?'108 46l-14 22 18 18-14 24 10 28':'112 100l-10 16 10 12'}" fill="none" stroke="#D64532" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="M57 74l14 14 24-28" fill="none" stroke="#0E0F12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`}<text x="75" y="-12" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="28" fill="#16181D">Obra ${n}</text></g>`;
+$('#sem').innerHTML=[0,1,2].map(i=>casa(i*172,180,i+1,2,'#F4F1EA')).join('');
+$('#com').innerHTML=`<path d="M172 330v-50h172v-50h172v100z" fill="#16181D"/>`+casa(0,180,1,2,'#F4F1EA')+casa(175,130,2,1,'#F4F1EA')+casa(350,80,3,0,'#FFFFFF');
+$('#onda').innerHTML=Array.from({length:34},(_,i)=>`<i style="--h:${(28+62*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))).toFixed(0)}%;--d:-${(i*.13%.9).toFixed(2)}s"></i>`).join('');
+
+// ---------- contadores
+function conta(e){const to=+e.dataset.count,dec=+(e.dataset.dec||0),t0=performance.now()+500,s=e.closest('.slide');const id=e._id=(e._id||0)+1;
+ const f=now=>{if(e._id!==id)return;const p=Math.min(1,Math.max(0,(now-t0)/1100));e.textContent=(to*(1-(1-p)**3)).toFixed(dec).replace('.',',');if(p<1&&s.classList.contains('on'))requestAnimationFrame(f)};f(performance.now())}
+
+// ---------- revelar por clique
+let i=0,step=0;
+const max=s=>+(s.dataset.steps||0);
+function aplica(s,k){const antes=+(s.dataset.step??-1);s.dataset.step=k;
+ $$('[data-s]',s).forEach(e=>{const on=+e.dataset.s<=k,novo=on&&!e.classList.contains('in');e.classList.toggle('in',on);if(novo)$$('[data-count]',e).forEach(conta)});
+ $$('[data-out]',s).forEach(e=>e.classList.toggle('gone',+e.dataset.out<=k));
+ $$('[data-faces]',s).forEach(e=>rosto(e,k))}
+function vai(k){step=k;aplica(S[i],k)}
+
+// ---------- troca de slide
+const stage=$('#stage'),faixa=$('#faixa'),calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fit=()=>stage.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1920,innerHeight/1080)})`;
+let fim=null; // conclui na hora a transição em andamento
+function toca(s){const v=$('video',s),h=$('.hint',s);v.currentTime=0;v.muted=false;h.style.display='none';
+ v.play().catch(()=>{if(!s.classList.contains('on'))return;v.muted=true;v.play().then(()=>{h.textContent='Clique para ligar o som';h.style.display='block'}).catch(()=>{h.style.display='block'})})}
+function entra(n,k){const a=S[i],s=S[n];if(a!==s){a.classList.remove('on');const v=$('video',a);if(v)v.pause()}
+ s.classList.remove('on');$$('.in',s).forEach(e=>e.classList.remove('in'));s.dataset.step=0;void s.offsetWidth;s.classList.add('on');
+ i=n;step=k;aplica(s,k);$$('[data-count]',s).forEach(e=>{if(!e.closest('[data-s]'))conta(e)});
+ if(s.dataset.video)toca(s);
+ $('#prog').style.width=((i+1)/S.length*100)+'%';try{history.replaceState(null,'','#'+(i+1))}catch{}}
+function show(n,tudo){if(fim)fim();n=Math.max(0,Math.min(S.length-1,n));const a=S[i],s=S[n],dir=n>i?1:-1,k=tudo?max(s):0;
+ if(a===s||calma||Math.abs(n-i)>1){entra(n,k);return}
+ if(a.dataset.ch!==s.dataset.ch){ // capítulo novo: faixa de obra cobre, troca, descobre
+  faixa.style.visibility='visible';let trocou=false;const troca=()=>{if(!trocou){trocou=true;entra(n,k)}};
+  const x=v=>`translateX(${v}px) skewX(-14deg)`,de=dir>0?2100:-2900,ate=dir>0?-2900:2100;
+  const A=faixa.animate([{transform:x(de)},{transform:x(-390),offset:.45},{transform:x(-390),offset:.55},{transform:x(ate)}],{duration:820,easing:'cubic-bezier(.5,0,.5,1)'});
+  const t=setTimeout(troca,410);fim=()=>{fim=null;clearTimeout(t);troca();A.cancel();faixa.style.visibility='hidden'};const f=fim;A.onfinish=()=>fim===f&&f();
+ }else{ // mesmo capítulo: empurra o slide anterior (na vertical, entre a fundação e a fachada)
+  const par=dir>0?s:a,y=par.dataset.eixo==='y',m=v=>y?`translateY(${-v}%)`:`translateX(${v}%)`,o={duration:480,easing:'cubic-bezier(.6,0,.2,1)'};
+  a.classList.add('leaving');entra(n,k);
+  const A=a.animate([{transform:'none'},{transform:m(-100*dir)}],o),B=s.animate([{transform:m(100*dir)},{transform:'none'}],o);
+  fim=()=>{fim=null;a.classList.remove('leaving');A.cancel();B.cancel()};const f=fim;B.onfinish=()=>fim===f&&f()}}
+const avanca=()=>{if(fim)fim();step<max(S[i])?vai(step+1):i<S.length-1&&show(i+1)};
+const volta=()=>{if(fim)fim();step>0?vai(step-1):i>0&&show(i-1,true)};
+
+$('.vid').addEventListener('click',e=>{const v=$('video',e.currentTarget),h=$('.hint',e.currentTarget);
+ if(v.muted){v.muted=false;v.play()}else if(v.paused)v.play();else v.pause();h.style.display='none'});
+addEventListener('keydown',e=>{const k=e.key;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();avanca()}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();volta()}
+ else if(k==='ArrowDown'){e.preventDefault();if(fim)fim();vai(max(S[i]))}
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+ else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+ else if((k==='k'||k==='K')&&S[i].dataset.video){const v=$('video',S[i]);v.paused?v.play():v.pause()}});
+$('#prev').onclick=volta;$('#next').onclick=avanca;
+addEventListener('resize',fit);fit();
+window.deck={show,vai,avanca,volta,S,get i(){return i},get step(){return step}};
+entra(Math.min(Math.max((parseInt(location.hash.slice(1))||1)-1,0),S.length-1),0);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# cache do HyperFrames
+.hyperframes/
+node_modules/
+
+# atividade de outra matéria
+Atividade de Sensores*
+fig1_circuito.png
+fig2_serial.png
+
+# sistema e segredos
+.DS_Store
+Thumbs.db
+.env*

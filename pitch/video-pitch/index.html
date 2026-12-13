@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #EDEBE6; }
+      #root { position: relative; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="90" data-width="1920" data-height="1080">
+      <div id="historia" data-composition-id="historia" data-composition-src="compositions/historia.html" data-start="0" data-duration="20" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="problema" data-composition-id="problema" data-composition-src="compositions/problema.html" data-start="20" data-duration="26.6" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="solucao" data-composition-id="solucao" data-composition-src="compositions/solucao.html" data-start="46.6" data-duration="33.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="equipe" data-composition-id="equipe" data-composition-src="compositions/equipe.html" data-start="80.1" data-duration="9.9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="voz" class="clip" src="assets/narracao.wav" data-start="0" data-duration="89.95" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
