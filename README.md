@@ -9,6 +9,8 @@ Ideia, pesquisa, produto e apresentação: Matheus Ryan.
 
 **[Ver a apresentação online](https://memoria-pitch-theta.vercel.app)** (setas para avançar, `F` para tela cheia)
 
+**[Assistir ao vídeo pitch no YouTube](https://youtu.be/mRCgM5X816I)** (1min30, com narração)
+
 ## O que tem aqui
 
 | Arquivo | O que é |
