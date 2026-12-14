@@ -11,3 +11,6 @@ fig2_serial.png
 .DS_Store
 Thumbs.db
 .env*
+
+# ligação local com a Vercel
+.vercel/

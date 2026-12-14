@@ -7,6 +7,8 @@ A memorIA é uma plataforma para construtoras pequenas e médias. Ela guarda o q
 Projeto da disciplina Ideação e Criatividade, do SENAI CIMATEC, com a prof.ª Talita de Oliveira Costa Silva.
 Ideia, pesquisa, produto e apresentação: Matheus Ryan.
 
+**[Ver a apresentação online](https://memoria-pitch-theta.vercel.app)** (setas para avançar, `F` para tela cheia)
+
 ## O que tem aqui
 
 | Arquivo | O que é |
@@ -20,7 +22,7 @@ Ideia, pesquisa, produto e apresentação: Matheus Ryan.
 | [`solucao-plataforma.md`](solucao-plataforma.md) | Descrição da solução |
 | [`pesquisa-mpsbr.md`](pesquisa-mpsbr.md) | Pesquisa sobre o MPS.BR e as fontes |
 
-## Ver a apresentação
+## Ver a apresentação no seu computador
 
 Com o Python instalado, rode na raiz do projeto:
 
