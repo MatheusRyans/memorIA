@@ -1,4 +1,4 @@
-# só o slide e os arquivos que ele usa
-/*
-!/index.html
-!/assets
+# fica fora do site: roteiros, narração e código do vídeo
+narracao
+video-pitch
+roteiro-*.md
