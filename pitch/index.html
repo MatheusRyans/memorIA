@@ -36,7 +36,7 @@ sup{font:700 .58em var(--f);color:var(--amber);letter-spacing:0;margin-left:.15e
 svg{display:block;overflow:visible}
 
 /* marcas fixas */
-.senai{position:absolute;right:64px;bottom:44px;height:60px;padding:12px 18px;background:#fff;border-radius:12px;display:flex;align-items:center;z-index:3}
+.senai{position:absolute;right:56px;bottom:36px;height:104px;border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,.18);display:flex;z-index:3}
 .senai img{height:100%;display:block}
 .mark{position:absolute;left:140px;bottom:56px;display:flex;align-items:center;gap:14px;font:700 30px/1 var(--fd);letter-spacing:-.03em;z-index:3}
 .mark svg{width:42px;height:42px}
@@ -737,7 +737,7 @@ $$('[data-sym]').forEach(e=>e.outerHTML=SYM);
 const S=$$('.slide');
 S.forEach((s,k)=>{
  const add=(c,h)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;s.appendChild(d)};
- add('senai','<img src="assets/senai-cimatec.png" alt="SENAI CIMATEC">');
+ add('senai','<img src="assets/senai-cimatec-universidade.png" alt="SENAI CIMATEC Universidade">');
  if(!s.dataset.video&&!s.classList.contains('cover')&&!s.classList.contains('team'))add('mark',SYM+'<span>memor<span class="ia">IA</span></span>');
  if(k&&!s.dataset.video)add('pg',String(k+1).padStart(2,'0')+' / '+S.length);
  $$('.a',s).forEach((e,j)=>{if(!e.style.getPropertyValue('--d'))e.style.setProperty('--d',Math.min(.3+j*.09,1.5).toFixed(2)+'s')});
